@@ -803,6 +803,7 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
   .m-card{padding:24px 20px 20px}
   .lock-page .m-msg{font-size:15px}
 }
+/*__AUTH_ADMIN_CSS__*/
 </style>
 </head>
 
@@ -1092,7 +1093,7 @@ const PUBLIC_MODULES = ['合规风控'];
 const WX_CONTACT = 'wx17811901430';
 const LOCK_MSG = '你还没有权限查看内容！请联系wx17811901430';
 const AUTH_USERS = [
-  {u:'admin', hash:'a4255c55f75cb64c962fcba5e429466a17654db7e69c4547d39c445aa771018d', name:'站长管理员'},
+  {u:'admin', hash:'a4255c55f75cb64c962fcba5e429466a17654db7e69c4547d39c445aa771018d', name:'站长管理员', role:'admin'},
   {u:'vip001', hash:'5dbfcc9b8c27bc1957c068db8262068c44b90a9b41bb4e4f7c1ee5b27ad2af87', name:'授权会员 001'}
 ];
 const AUTH_CODES = [
@@ -1271,6 +1272,8 @@ function renderLockedPage(targetTitle){
   </div>`;
 }
 
+
+/*__AUTH_ADMIN_SRC__*/
 
 /* ================= 顶栏导航（含下拉分组） ================= */
 const NAV_DEF = [
@@ -2291,6 +2294,7 @@ function hashForState(){
     case 'section': return '#/s/' + encodeURIComponent(S.module||'') + '/' + encodeURIComponent(S.section||'');
     case 'item': return '#/i/' + encodeURIComponent(S.item||'');
     case 'search': return '#/search/' + encodeURIComponent(S.q||'');
+    case 'admin': return '#/admin';
   }
   return '#/';
 }
@@ -2305,6 +2309,7 @@ function routeFromHash(){
   if(!h || h==='/'){ S.view='home'; S.module=null; S.section=null; S.item=null; S.q=''; $('#q').value=''; $('#searchBox').classList.remove('hasq'); return; }
   const parts = h.split('/').map(x=>decodeURIComponent(x));
   if(parts[0]==='log'){ S.view='log'; }
+  else if(parts[0]==='admin'){ S.view='admin'; S.module=null; S.section=null; S.item=null; }
   else if(parts[0]==='index'){ S.view='index'; }
   else if(parts[0]==='m' && parts[1]){ S.view='module'; S.module=parts[1]; S.section=null; S.item=null; }
   else if(parts[0]==='s' && parts[1]){ S.view='section'; S.module=parts[1]; S.section=parts[2]; S.item=null; }
@@ -2323,8 +2328,8 @@ window.addEventListener('popstate', ()=>{ routeFromHash(); syncAll(false); });
 function syncAll(push=true){
   const wrap = $('#wrap');
   const isHome = S.view==='home';
-  wrap.classList.toggle('portal', isHome);
-  $('#mobDirBtn').style.display = '';
+  wrap.classList.toggle('portal', isHome || S.view==='admin');
+  $('#mobDirBtn').style.display = S.view==='admin' ? 'none' : '';
   document.querySelectorAll('#nav .nav-item').forEach(el=>{
     el.classList.toggle('on', el.dataset.nav===activeNavKey());
   });
@@ -2333,6 +2338,14 @@ function syncAll(push=true){
 }
 function renderMain(push=true){
   const main = $('#main');
+  if(S.view==='admin'){
+    main.innerHTML = isAdmin() ? renderAdminPage() : renderAdminGate();
+    if(isAdmin()) bindAdminPage();
+    if(push) syncHash();
+    window.scrollTo({top:0, behavior:'instant'});
+    closeDrawer();
+    return;
+  }
   let lockTitle = '';
   if(S.view==='item' && S.item){ lockTitle = canViewItem(ITEMS[S.item]) ? '' : ((ITEMS[S.item] && ITEMS[S.item].title) || '该条目'); }
   else if((S.view==='module'||S.view==='section') && S.module && !canViewModule(S.module)){ lockTitle = S.section || S.module; }
@@ -2514,6 +2527,7 @@ $('#lockMask').addEventListener('click', e=>{ if(e.target.id==='lockMask') close
 $('#loginMask').addEventListener('click', e=>{ if(e.target.id==='loginMask') closeLoginModal(); });
 buildNav();
 renderUserChip();
+initRemoteAuthCodes();
 routeFromHash();
 syncAll(false);
 </script>

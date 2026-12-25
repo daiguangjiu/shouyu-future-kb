@@ -99,6 +99,26 @@ def sync_images(src_dir, dst_dir):
 
 tpl = open(os.path.join(WORK, 'template3.html'), encoding='utf-8').read()
 js = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+# 注入授权码管理后台样式与逻辑（随每周刷新持久保留）
+for _ph, _fn in [('/*__AUTH_ADMIN_CSS__*/', 'auth_admin.css'), ('/*__AUTH_ADMIN_SRC__*/', 'auth_admin_src.js')]:
+    _p = os.path.join(WORK, _fn)
+    if os.path.exists(_p):
+        tpl = tpl.replace(_ph, open(_p, encoding='utf-8').read())
+
+# 线上授权码库：work/auth_codes.json 作为构建内联基线，并保证部署根目录存在该文件
+AC_PATH = os.path.join(WORK, 'auth_codes.json')
+if os.path.exists(AC_PATH):
+    try:
+        ac_pack = json.load(open(AC_PATH, encoding='utf-8'))
+    except Exception:
+        ac_pack = None
+else:
+    ac_pack = None
+if not isinstance(ac_pack, dict) or not isinstance(ac_pack.get('items'), list):
+    ac_pack = {'version': 1, 'updatedAt': 0, 'legacyEnabled': True, 'items': [], 'revoked': []}
+if not os.path.exists(AC_PATH):
+    json.dump(ac_pack, open(AC_PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+tpl = tpl.replace('__AUTH_CODES_JSON__', json.dumps(ac_pack, ensure_ascii=False, separators=(',', ':')))
 html = tpl.replace('__DATA_JSON__', js)
 
 os.makedirs(OUT, exist_ok=True)
@@ -112,6 +132,8 @@ except Exception as e:
     sys.exit(1)
 with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(html)
+with open(os.path.join(OUT, 'auth_codes.json'), 'w', encoding='utf-8') as f:
+    json.dump(ac_pack, f, ensure_ascii=False, indent=2)
 
 dst = os.path.join(OUT, 'assets', 'img')
 sync_images(os.path.join(WORK, 'assets', 'img_opt'), dst)
@@ -150,7 +172,7 @@ with open(os.path.join(OUT, 'data_prev.json'), 'w', encoding='utf-8') as f:
 
 sc = os.path.join(OUT, 'scripts')
 os.makedirs(sc, exist_ok=True)
-for f_ in ['scrape.py', 'mirror.py', 'parse_manual.py', 'rebuild.py', 'build3.py', 'refresh.py', 'add_new_sources.py', 'content_corrections.py', 'optimize_images.py', 'yanghao_data.py']:
+for f_ in ['scrape.py', 'mirror.py', 'parse_manual.py', 'rebuild.py', 'build3.py', 'refresh.py', 'add_new_sources.py', 'content_corrections.py', 'optimize_images.py', 'yanghao_data.py', 'publish_auth_codes.py', 'auth_admin_src.js', 'auth_admin.css']:
     p_ = os.path.join(WORK, f_)
     if os.path.exists(p_):
         shutil.copy(p_, os.path.join(sc, f_))
