@@ -172,7 +172,7 @@ with open(os.path.join(OUT, 'data_prev.json'), 'w', encoding='utf-8') as f:
 
 sc = os.path.join(OUT, 'scripts')
 os.makedirs(sc, exist_ok=True)
-for f_ in ['scrape.py', 'mirror.py', 'parse_manual.py', 'rebuild.py', 'build3.py', 'refresh.py', 'add_new_sources.py', 'content_corrections.py', 'optimize_images.py', 'yanghao_data.py', 'publish_auth_codes.py', 'auth_admin_src.js', 'auth_admin.css']:
+for f_ in ['scrape.py', 'mirror.py', 'parse_manual.py', 'rebuild.py', 'build3.py', 'refresh.py', 'add_new_sources.py', 'content_corrections.py', 'optimize_images.py', 'yanghao_data.py', 'publish_auth_codes.py', 'official_watch.py', 'auth_admin_src.js', 'auth_admin.css']:
     p_ = os.path.join(WORK, f_)
     if os.path.exists(p_):
         shutil.copy(p_, os.path.join(sc, f_))

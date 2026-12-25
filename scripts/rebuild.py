@@ -156,6 +156,73 @@ M = [
     ]),
 ]
 
+# ---- 2.5 合入每周核查精选沉淀（work/weekly_updates.json，持久累积，不从上游重抓） ----
+WK_UPD_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'weekly_updates.json')
+if os.path.exists(WK_UPD_PATH):
+    try:
+        wk_data = json.load(open(WK_UPD_PATH, encoding='utf-8'))
+    except Exception as e:
+        raise SystemExit(f'weekly_updates.json 格式错误: {e}')
+    wk_patches = wk_data.get('patches', []) or []
+    wk_news = wk_data.get('new_items', []) or []
+    applied_p = 0
+    for p in wk_patches:
+        tid = p.get('target_id')
+        pid = p.get('id')
+        assert tid in items, f'weekly_updates 补丁目标不存在: {tid}'
+        assert pid and p.get('html'), f'weekly_updates 补丁缺少 id 或 html: {p.get("id")}'
+        tag_mark = f'<!-- wkpatch:{pid} -->'
+        if tag_mark not in items[tid]['html']:
+            if p.get('mode') == 'replace':
+                items[tid]['html'] = p['html'] + '\n' + tag_mark
+                applied_p += 1
+                continue
+            blk = tag_mark + '\n' + p['html']
+            if p.get('mode', 'prepend') == 'append':
+                items[tid]['html'] = items[tid]['html'] + '\n' + blk
+            else:
+                items[tid]['html'] = blk + '\n' + items[tid]['html']
+            applied_p += 1
+
+    if wk_news:
+        mod_idx = {m[0]: i for i, m in enumerate(M)}
+        for ni in wk_news:
+            nid = ni['id']
+            nmod = ni['module']
+            nsname = ni['section']
+            assert nid.startswith('wk-'), f'新增动态条目 id 须以 wk- 开头: {nid}'
+            assert nmod in mod_idx, f'新增动态条目模块不在现有 9 模块内: {nmod}'
+            assert nid not in items, f'新增动态条目 id 重复: {nid}'
+            html_n = ni['html']
+            txt_n = to_text(html_n)
+            new_it = {
+                'id': nid, 'kind': ni.get('kind') or 'article',
+                'module': nmod, 'section': nsname, 'title': ni['title'],
+                'html': html_n, 'text': txt_n, 'toc': [],
+                'meta': {
+                    'publish_time': ni.get('publish_time', ''),
+                    'source': ni.get('source') or '闲鱼官方规则与公开报道核实',
+                    'tables': html_n.count('<table'),
+                    'imgs': len(re.findall(r'<img', html_n)),
+                    'words': len(txt_n),
+                },
+            }
+            items[nid] = new_it
+            mi = mod_idx[nmod]
+            mod, sub, col, secs = M[mi]
+            new_secs = [(sn, list(ids_)) for sn, ids_ in secs]
+            placed = False
+            for k, (sn, ids_) in enumerate(new_secs):
+                if sn == nsname:
+                    ids_.append(nid)
+                    placed = True
+                    break
+            if not placed:
+                new_secs.append((nsname, [nid]))
+            M[mi] = (mod, sub, col, new_secs)
+    if applied_p or wk_news:
+        print(f'已合入每周核查精选沉淀：新增 {len(wk_news)} 条 / 既有条目补丁 {applied_p} 处（文件共 {len(wk_patches)} 处补丁）')
+
 # 完整性校验
 assigned = []
 for mod, sub, col, secs in M:

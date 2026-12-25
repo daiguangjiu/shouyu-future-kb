@@ -2228,7 +2228,7 @@ function renderLog(){
     <div class="ihero-l">
       <span class="ihero-kicker">${icon('refresh',13)} CHANGELOG · 内容核查记录</span>
       <h2>更新日志 · 累计 <em style="font-style:normal;color:var(--brand-d)">${vs.length}</em> 次核查</h2>
-      <p>知识库每周核查闲鱼官方规则、平台公告与运营资料，记录规则更新与内容补充。站内最近 ${FRESH_DAYS} 天内更新的条目以红字标注，方便学员跟踪平台规则变化。</p>
+      <p>知识库每周核查闲鱼官方规则中心现行规则、官方公告与全网最新闲鱼运营动态，核实后记录规则更新与内容补充。站内最近 ${FRESH_DAYS} 天内更新的条目以红字标注，方便学员跟踪平台规则变化。</p>
       <div class="chips">${latest?`<span class="static">最近核查 ${esc(latest.date)} ${esc(latest.time||'')}</span>`:''}
         <span class="static">共 ${ORDER.length} 条内容</span><span class="static">规则核对基准 ${esc((ORDER.map(i=>ITEMS[i]).find(x=>x.meta&&x.meta.audited_at)||{meta:{}}).meta.audited_at||'2026-12-25')}</span></div>
     </div>
@@ -2247,7 +2247,7 @@ function renderLog(){
     if(sm.added) tags.push(`<span class="lv-tag add">新增 ${sm.added} 条</span>`);
     if(sm.updated) tags.push(`<span class="lv-tag upd">更新 ${sm.updated} 条</span>`);
     if(!tags.length) tags.push(`<span class="lv-tag none">无变化</span>`);
-    h += `<div class="logver"><div class="logver-h"><span class="lv-date">${esc(v.date||'')}</span><span class="lv-time">${esc(v.time||'')}${v.version?' · 手册 '+esc(v.version):''}</span><span class="lv-sum">${tags.join('')}</span></div><div class="logver-b">`;
+    h += `<div class="logver"><div class="logver-h"><span class="lv-date">${esc(v.date||'')}</span><span class="lv-time">${esc(v.time||'')}${v.version?' · '+esc(v.version):''}</span><span class="lv-sum">${tags.join('')}</span></div><div class="logver-b">`;
     if(v.note) h += `<div class="lv-note">${esc(v.note)}</div>`;
     if(v.changes && v.changes.length){
       v.changes.forEach(c=>{
