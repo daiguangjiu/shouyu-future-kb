@@ -1387,7 +1387,10 @@ def _strip_dead_external_imgs(html):
 
 
 def apply_corrections(html, item):
-    out, level = _apply_corrections_inner(html, item)
+    if str(item.get('id', '')).startswith('yh-'):
+        out, level = html, 'info'
+    else:
+        out, level = _apply_corrections_inner(html, item)
     return _strip_dead_external_imgs(out), level
 
 

@@ -3,7 +3,7 @@
 """生成新增内容源：闲鱼开店100问（11 章）+ 运营工具（数据统计表）
 输出 work/new_sources.json，供 merge.py 合并
 """
-import json, re, html as H, os
+import json, re, html as H, os, sys
 from urllib.parse import quote
 
 FAQ = 'work/faq100.json'
@@ -189,6 +189,13 @@ elif os.path.exists(repo_xlsx):
     print(f'工具文件沿用仓库副本（{os.path.getsize(dst_xlsx)//1024} KB）')
 else:
     print('⚠ 未找到工具源文件，工具下载可能失效')
+
+# 原创「新手养号实操」独立模块（4 板块 / 8 章完整详细版，随每周刷新保留）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from yanghao_data import build_yanghao_sections
+_yh_sections = build_yanghao_sections()
+sections.extend(_yh_sections)
+print(f'新手养号模块：{len(_yh_sections)} 板块 / {sum(len(x["items"]) for x in _yh_sections)} 章已并入新增来源')
 
 out = {'sections': sections,
        'stats': {'faq_chapters': len(faq_items), 'faq_questions': sum(len(c['questions']) for c in faq),

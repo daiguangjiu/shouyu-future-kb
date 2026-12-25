@@ -716,8 +716,96 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
   .p-sec-grid{grid-template-columns:1fr}
   .ihero-art{display:none}
 }
+/* ================= 用户体系与权限弹窗 ================= */
+.u-wrap{position:relative}
+.u-chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:18px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2);transition:.16s;white-space:nowrap}
+.u-chip:hover{border-color:var(--brand);color:var(--brand-d)}
+.u-chip.guest{background:linear-gradient(135deg,#FFF6E5,#FFEBD2);border-color:#FFD9B3;color:#C84300}
+.u-chip.authed{background:var(--green-l);border-color:#C6EED5;color:#0F8A43}
+.u-menu{position:absolute;right:0;top:42px;min-width:216px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(24,26,31,.14);padding:10px;z-index:120;display:none}
+.u-menu.on{display:block}
+.u-menu-h{padding:8px 10px 10px;border-bottom:1px solid var(--line2);margin-bottom:6px}
+.u-menu-h b{display:block;font-size:14px;color:var(--ink)}
+.u-menu-h span{font-size:12px;color:var(--green);font-weight:600}
+.u-menu button{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:8px;font-size:13.5px;color:var(--ink2)}
+.u-menu button:hover{background:var(--brand-l);color:var(--brand-d)}
+
+.m-mask{position:fixed;inset:0;background:rgba(20,23,31,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:160;display:none;align-items:center;justify-content:center;padding:20px}
+.m-mask.on{display:flex}
+.m-card{background:#fff;border-radius:20px;max-width:468px;width:100%;padding:28px 28px 24px;position:relative;box-shadow:0 24px 60px rgba(20,23,31,.22);animation:mUp .2s ease;max-height:92vh;overflow-y:auto}
+@keyframes mUp{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.m-x{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#8A9099;font-size:17px}
+.m-x:hover{background:#F3F4F6;color:var(--ink)}
+.m-ico{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#FFF3DC,#FFE0B8);color:#E8641B;display:grid;place-items:center;margin-bottom:14px}
+.m-card h3{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.m-target{font-size:13px;color:var(--muted);margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-msg{background:#FFF8EE;border:1px solid #FFE2BD;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.8;color:#B34100;font-weight:700;margin:12px 0 14px;user-select:all}
+.wx-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px dashed #E6D6C3;border-radius:11px;background:#FAFBFC;margin-bottom:16px;flex-wrap:wrap}
+.wx-copy b{font-size:14.5px;letter-spacing:.2px;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.m-actions{display:flex;flex-direction:column;gap:9px}
+.m-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:600;transition:.16s;cursor:pointer}
+.m-btn.pri{background:linear-gradient(135deg,var(--brand-h),var(--brand));color:#fff;box-shadow:0 4px 12px rgba(255,80,0,.22)}
+.m-btn.pri:hover{filter:brightness(1.04)}
+.m-btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.m-btn.ghost:hover{border-color:var(--brand);color:var(--brand-d);background:var(--brand-l)}
+
+.l-tabs{display:flex;background:#F3F4F6;border-radius:11px;padding:4px;margin:16px 0 16px}
+.l-tabs button{flex:1;padding:8px 6px;font-size:13.5px;border-radius:8px;font-weight:600;color:var(--ink3);transition:.15s}
+.l-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.l-field{margin-bottom:12px}
+.l-field label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.l-field input{width:100%;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:14.5px;color:var(--ink);outline:none;transition:.16s;background:#fff}
+.l-field input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(255,80,0,.08)}
+.l-err{color:#D93F00;font-size:13px;margin:4px 0 10px;min-height:20px;display:none}
+.l-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.8}
+.l-note a{color:var(--brand-d);font-weight:600;cursor:pointer}
+
+.lock-page{max-width:640px;margin:36px auto;background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);padding:44px 38px 36px;text-align:center}
+.lock-page .m-ico{margin:0 auto 16px;width:64px;height:64px;border-radius:20px}
+.lock-page h2{font-size:23px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.lock-page .lp-sub{font-size:14px;color:var(--ink3);margin-bottom:14px}
+.lock-page .m-msg{font-size:16.5px;text-align:left}
+.lock-page .lp-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+.pm-lock{display:inline-flex;align-items:center;color:#B7791F;flex-shrink:0}
+.side-lock{display:inline-flex;margin-left:4px;color:#B7791F;flex-shrink:0}
+.search-gate-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#FFFBF0;border:1px solid #FFE3A8;border-radius:13px;padding:13px 18px;margin-bottom:16px;font-size:13.5px;color:#7A5B00}
+
+#yanghaoSec{margin-top:38px}
+.yh-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#B84300;background:rgba(255,255,255,.78);padding:4px 10px;border-radius:14px;margin-bottom:10px}
+.yh-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border-radius:18px;background:linear-gradient(120deg,#FFF4CC 0%,#FFE5B4 58%,#FFD7A8 100%);border:1px solid #FFE0A6;margin-bottom:16px;box-shadow:0 6px 20px rgba(230,130,30,.06)}
+.yh-bl{flex:1;min-width:0}
+.yh-bl h3{font-size:23px;font-weight:850;color:var(--ink);line-height:1.35;letter-spacing:.3px}
+.yh-bl h3 em{font-style:normal;color:var(--brand-d)}
+.yh-bl .yh-desc{font-size:14px;color:var(--ink2);line-height:1.8;margin-top:9px;max-width:780px}
+.yh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.yh-chips span{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:14px;background:rgba(255,255,255,.82);border:1px solid rgba(230,150,60,.25);color:var(--ink2);cursor:pointer;transition:.15s}
+.yh-chips span:hover{background:#fff;color:var(--brand-d);border-color:var(--brand)}
+.yh-br{flex-shrink:0;display:flex;flex-direction:column;gap:9px;min-width:172px}
+.yh-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:22px;font-size:14px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.yh-btn.dark{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(24,26,31,.14)}
+.yh-btn.dark:hover{background:var(--brand);transform:translateY(-1px)}
+.yh-btn.light{background:rgba(255,255,255,.88);color:var(--ink);border:1px solid rgba(24,26,31,.08)}
+.yh-btn.light:hover{background:#fff;color:var(--brand-d)}
+.yh-stat{font-size:12px;color:var(--ink3);margin-top:8px}
+
+@media (max-width:900px){
+  .u-chip{width:34px;height:34px;padding:0;justify-content:center}
+  .u-chip .u-txt{display:none}
+  .lock-page{padding:32px 22px 28px;margin:20px auto}
+}
+@media (max-width:600px){
+  .top-right{gap:8px}
+  .search{width:112px}
+  .yh-banner{flex-direction:column;align-items:stretch;padding:20px;gap:16px}
+  .yh-bl h3{font-size:19px}
+  .yh-br{min-width:0}
+  .m-card{padding:24px 20px 20px}
+  .lock-page .m-msg{font-size:15px}
+}
 </style>
 </head>
+
 <body>
 
 <header class="top">
@@ -728,6 +816,7 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="top-right">
+      <div class="u-wrap" id="userWrap"></div>
       <div class="search" id="searchBox">
         <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
         <input id="q" type="search" placeholder="搜索问题与课程" autocomplete="off">
@@ -776,12 +865,55 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
 <div class="lb" id="lb"><span class="x" onclick="closeLb()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><img id="lbImg" alt=""></div>
 <div class="toast" id="toast"></div>
 
+<!-- 权限提示弹窗 -->
+<div class="m-mask" id="lockMask">
+  <div class="m-card" role="dialog" aria-modal="true">
+    <button class="m-x" onclick="closeLockModal()" aria-label="关闭">✕</button>
+    <div class="m-ico" id="lockIco"></div>
+    <h3>暂未开放查看权限</h3>
+    <p class="m-target" id="lockTarget"></p>
+    <div class="m-msg">你还没有权限查看内容！请联系wx17811901430</div>
+    <div class="wx-copy"><span style="font-size:13px;color:var(--ink3)">开通权限 / 联系微信</span><b>wx17811901430</b><button class="btn pri" style="padding:6px 12px;font-size:12.5px" onclick="copyWx()">复制微信号</button></div>
+    <div class="m-actions">
+      <button class="m-btn pri" onclick="fromLockToLogin()">已有账号或授权码？立即登录</button>
+      <button class="m-btn ghost" onclick="lockGoRule()">先看看免费的「规则公约」内容</button>
+    </div>
+  </div>
+</div>
+
+<!-- 登录 / 开通权限弹窗 -->
+<div class="m-mask" id="loginMask">
+  <div class="m-card" role="dialog" aria-modal="true">
+    <button class="m-x" onclick="closeLoginModal()" aria-label="关闭">✕</button>
+    <h3>登录解锁全站内容</h3>
+    <p style="font-size:13px;color:var(--ink3);margin-top:4px">登录后可阅读新手养号、开店入驻、商品运营、100 问等全部详情与工具。</p>
+    <div class="l-tabs">
+      <button id="ltabPwd" class="on" onclick="switchLoginTab('pwd')">账号密码登录</button>
+      <button id="ltabCode" onclick="switchLoginTab('code')">授权码开通</button>
+    </div>
+    <div id="lpanePwd">
+      <div class="l-field"><label>登录账号</label><input id="inUser" type="text" placeholder="请输入账号" autocomplete="username"></div>
+      <div class="l-field"><label>登录密码</label><input id="inPwd" type="password" placeholder="请输入密码" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    </div>
+    <div id="lpaneCode" style="display:none">
+      <div class="l-field"><label>会员授权码</label><input id="inCode" type="text" placeholder="请输入会员授权码" onkeydown="if(event.key==='Enter')doCodeLogin()"></div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:-4px">向管理员获取授权码后，直接输入即可在本浏览器保持登录状态（默认有效期 30 天）。</p>
+    </div>
+    <div class="l-err" id="loginErr"></div>
+    <button class="m-btn pri" id="loginSubmitBtn" onclick="submitLogin()">登录并解锁</button>
+    <p class="l-note">还没有账号或授权码？添加微信 <a onclick="copyWx()">wx17811901430</a> 获取开通权限</p>
+  </div>
+</div>
+
 <script>
+
 const DATA = __DATA_JSON__;
 
 /* ================= 扁平线性 SVG 图标 ================= */
 const ICONS = {
   search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+  rocket:'<path d="M12 2c3.5 1.8 6 6.2 6 11l-3 3c-3 0-6-2-9-6 0-3 2.5-6 6-8z"/><path d="M6 10l-3 3 3 3M10 18l-1 4 4-3"/><circle cx="14" cy="9" r="1.5"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/>',
   copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/>',
   rich:'<path d="M9 6H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path d="M15 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><path d="M10 9.5l4 5M14 9.5l-4 5"/>',
   print:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/>',
@@ -856,6 +988,10 @@ const LOG = DATA.changelog || {latest:null, versions:[]};
 const FRESH_DAYS = 30;
 
 const SEC_DESC = {
+  '养号认知与开号准备':'搞懂养号本质与平台边界，设备网络、实名信用、资料四件套与垂直定位一次准备到位。',
+  '14天冷启动逐日SOP':'第 1–3 天打标签、第 4–7 天首批上架破冰、第 8–14 天复盘放量，照表执行即可。',
+  '分场景养号实战':'个人闲置清货起步与垂类货源/鱼小铺进阶两套打法，按你的资源对号入座。',
+  '红线避坑与打卡速查':'10 大养号红线、流量下滑 4 步排查、20 个高频答疑与 14 天打印打卡总表。',
   '平台认知与账号搭建':'先搞懂闲鱼的流量逻辑与信任经济，再把账号注册、实名、资质这条线走通。',
   '鱼小铺开通与功能':'普通 50 件、鱼小铺基础 300 件、提效包最高 3000 件：开通 5 条件、多规格库存、数据看板与答疑。',
   '账号装修与人设打造':'头像、昵称、简介与领域定位，让买家 3 秒判断你是不是靠谱卖家。',
@@ -917,6 +1053,7 @@ function itemDate(it){
   return it.meta.publish_time || (it.updated_at ? updDate(it) : '') || '';
 }
 function kindLabel(it){
+  if(it.module==='新手养号') return ['养号实操','ch'];
   if(it.kind==='chapter') return ['运营手册','ch'];
   if(it.kind==='faq_chapter') return ['开店100问','fq'];
   if(it.id==='tool-link-stats') return ['运营工具','ar'];
@@ -944,10 +1081,201 @@ function findToolUrl(){
 const S = { view:'home', module:null, section:null, item:null, q:'', searchMod:null, anchor:null,
             role:'newbie', stage:{newbie:0, pro:0}, learnTab:'全部', learnPage:0, bannerIdx:0 };
 
+/* ================= 用户体系（本地会话 + SHA-256 校验） ================= */
+/* 配置说明（站长维护入口）：
+   1) PUBLIC_MODULES：允许访客阅读的模块白名单（规则公约对应「合规风控」模块）。
+   2) AUTH_USERS：账号密码登录。默认 hash 为密码的 SHA-256；
+      新增账号可直接加 {u:'新账号', p:'密码明文', name:'显示名'}，前端会自动转换比对。
+   3) AUTH_CODES：授权码开通。默认授权码 SYWL2026；可新增 {code:'新授权码', name:'会员备注'}。
+*/
+const PUBLIC_MODULES = ['合规风控'];
+const WX_CONTACT = 'wx17811901430';
+const LOCK_MSG = '你还没有权限查看内容！请联系wx17811901430';
+const AUTH_USERS = [
+  {u:'admin', hash:'a4255c55f75cb64c962fcba5e429466a17654db7e69c4547d39c445aa771018d', name:'站长管理员'},
+  {u:'vip001', hash:'5dbfcc9b8c27bc1957c068db8262068c44b90a9b41bb4e4f7c1ee5b27ad2af87', name:'授权会员 001'}
+];
+const AUTH_CODES = [
+  {hash:'02ffc4cadcb2aedead515f6ea5da0661507b858bddf28a8997e1d1c67a6ac49f', name:'会员通用授权'}
+];
+const AUTH_STORAGE_KEY = 'sywl_kb_auth_v1';
+const AUTH_TTL = 30 * 24 * 3600 * 1000;
+let loginTab = 'pwd';
+
+function sha256(ascii) {
+  function rr(v, a){ return (v>>>a) | (v<<(32-a)); }
+  ascii = unescape(encodeURIComponent(ascii));
+  var mp = Math.pow, mw = mp(2,32), result = '', words = [], abl = ascii.length*8;
+  var hash = sha256.h || [], k = sha256.k || [], pc = k.length, comp = {};
+  for (var cand = 2; pc < 64; cand++) {
+    if (!comp[cand]) {
+      for (var i = 0; i < 313; i += cand) comp[i] = cand;
+      hash[pc] = (mp(cand, .5)*mw)|0;
+      k[pc++] = (mp(cand, 1/3)*mw)|0;
+    }
+  }
+  sha256.h = hash; sha256.k = k;
+  ascii += '\x80';
+  while (ascii.length % 64 - 56) ascii += '\x00';
+  for (var i = 0; i < ascii.length; i++) {
+    var j = ascii.charCodeAt(i);
+    if (j >> 8) return '';
+    words[i>>2] |= j << ((3-i)%4)*8;
+  }
+  words[words.length] = ((abl/mw)|0);
+  words[words.length] = abl;
+  for (var j = 0; j < words.length;) {
+    var w = words.slice(j, j += 16), oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (var i = 0; i < 64; i++) {
+      var w15 = w[i-15], w2 = w[i-2], a = hash[0], e = hash[4];
+      var t1 = hash[7] + (rr(e,6)^rr(e,11)^rr(e,25)) + ((e&hash[5])^((~e)&hash[6])) + k[i] + (w[i] = (i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2 = (rr(a,2)^rr(a,13)^rr(a,22)) + ((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash = [(t1+t2)|0].concat(hash);
+      hash[4] = (hash[4]+t1)|0;
+    }
+    for (var i = 0; i < 8; i++) hash[i] = (hash[i]+oldHash[i])|0;
+  }
+  for (var i = 0; i < 8; i++) {
+    for (var j = 3; j + 1; j--) { var b = (hash[i]>>(j*8))&255; result += ((b<16)?0:'') + b.toString(16); }
+  }
+  return result;
+}
+
+function getSession(){
+  try{
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !s.u || !s.exp || s.exp < Date.now()){ localStorage.removeItem(AUTH_STORAGE_KEY); return null; }
+    return s;
+  }catch(e){ return null; }
+}
+function isAuthed(){ return !!getSession(); }
+function saveSession(u, name, via){
+  try{ localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({u, name, via:via||'account', ts:Date.now(), exp:Date.now()+AUTH_TTL})); }catch(e){}
+}
+function canViewItem(it){ return !!(it && (isAuthed() || PUBLIC_MODULES.indexOf(it.module) >= 0)); }
+function canViewModule(m){ return isAuthed() || PUBLIC_MODULES.indexOf(m) >= 0; }
+function canViewGroup(key){ return isAuthed() || key === 'nav-rule'; }
+
+function renderUserChip(){
+  const box = $('#userWrap'); if(!box) return;
+  const ses = getSession();
+  if(ses){
+    box.innerHTML = `<button class="u-chip authed" onclick="toggleUserMenu(event)" title="当前已登录：${esc(ses.name||ses.u)}">${icon('user',15)}<span class="u-txt">${esc(ses.name||ses.u)}</span></button>
+      <div class="u-menu" id="uMenu">
+        <div class="u-menu-h"><b>${esc(ses.name||ses.u)}</b><span>✓ 已解锁全站内容</span></div>
+        <button onclick="goModule('新手养号')">${icon('book',14)} 去学习新手养号模块</button>
+        <button onclick="logoutAuth()">${icon('arrowR',14)} 退出登录（切换为访客）</button>
+      </div>`;
+  }else{
+    box.innerHTML = `<button class="u-chip guest" onclick="openLoginModal()" title="登录或开通会员权限">${icon('lock',14)}<span class="u-txt">访客 · 登录</span></button>`;
+  }
+}
+function toggleUserMenu(ev){
+  if(ev) ev.stopPropagation();
+  const m = $('#uMenu'); if(m) m.classList.toggle('on');
+}
+document.addEventListener('click', e=>{
+  const um = $('#uMenu');
+  if(um && !e.target.closest('#userWrap')) um.classList.remove('on');
+});
+
+function showLockModal(targetTitle){
+  const t = $('#lockTarget');
+  t.textContent = targetTitle ? `你想查看：「${targetTitle}」（会员专属内容）` : '';
+  t.title = targetTitle || '';
+  t.style.display = targetTitle ? '' : 'none';
+  $('#lockIco').innerHTML = icon('lock',28);
+  $('#lockMask').classList.add('on');
+}
+function closeLockModal(){ $('#lockMask').classList.remove('on'); }
+function fromLockToLogin(){ closeLockModal(); openLoginModal(); }
+function lockGoRule(){ closeLockModal(); goModule('合规风控'); }
+function copyWx(){ copy(WX_CONTACT, '微信号 ' + WX_CONTACT + ' 已复制，可直接添加好友'); }
+function onToolDownload(ev){
+  if(!isAuthed()){
+    if(ev) ev.preventDefault();
+    showLockModal('闲鱼店铺链接数据统计表（模板下载）');
+    return false;
+  }
+  toast('正在下载店铺数据统计表');
+  return true;
+}
+
+function openLoginModal(tab){
+  closeLockModal();
+  $('#loginMask').classList.add('on');
+  $('#loginErr').style.display = 'none';
+  switchLoginTab(tab || loginTab || 'pwd');
+  setTimeout(()=>{ const el = $((tab==='code' || (!tab && loginTab==='code')) ? '#inCode' : '#inUser'); if(el) el.focus(); }, 60);
+}
+function closeLoginModal(){ $('#loginMask').classList.remove('on'); }
+function switchLoginTab(t){
+  loginTab = t === 'code' ? 'code' : 'pwd';
+  $('#ltabPwd').classList.toggle('on', loginTab==='pwd');
+  $('#ltabCode').classList.toggle('on', loginTab==='code');
+  $('#lpanePwd').style.display = loginTab==='pwd' ? '' : 'none';
+  $('#lpaneCode').style.display = loginTab==='code' ? '' : 'none';
+  $('#loginErr').style.display = 'none';
+  $('#loginSubmitBtn').textContent = loginTab==='pwd' ? '登录并解锁' : '验证授权码并开通';
+}
+function showLoginErr(msg){ const el = $('#loginErr'); el.textContent = msg; el.style.display = 'block'; }
+function submitLogin(){ if(loginTab==='code') doCodeLogin(); else doLogin(); }
+function onLoginSuccess(u, name, via){
+  saveSession(u, name, via);
+  closeLoginModal();
+  renderUserChip();
+  toast('登录成功，已解锁全站全部内容');
+  syncAll(false);
+}
+function doLogin(){
+  const u = ($('#inUser').value || '').trim();
+  const p = $('#inPwd').value || '';
+  if(!u || !p){ showLoginErr('请输入账号和密码'); return; }
+  const h = sha256(p);
+  const found = AUTH_USERS.find(x=> x.u === u && ((x.hash && x.hash === h) || (x.p && sha256(x.p) === h)));
+  if(!found){ showLoginErr('账号或密码不正确，请核对后重试'); return; }
+  onLoginSuccess(found.u, found.name || found.u, 'account');
+}
+function doCodeLogin(){
+  const c = ($('#inCode').value || '').trim();
+  if(!c){ showLoginErr('请输入会员授权码'); return; }
+  const h = sha256(c);
+  const found = AUTH_CODES.find(x=> (x.hash && x.hash === h) || (x.code && x.code === c));
+  if(!found){ showLoginErr('授权码无效，请联系管理员获取正确的授权码'); return; }
+  onLoginSuccess('code_' + c, found.name || '授权会员', 'code');
+}
+function logoutAuth(){
+  try{ localStorage.removeItem(AUTH_STORAGE_KEY); }catch(e){}
+  const um = $('#uMenu'); if(um) um.classList.remove('on');
+  renderUserChip();
+  S.view = 'home'; S.module = null; S.section = null; S.item = null; S.q = '';
+  $('#q').value = ''; $('#searchBox').classList.remove('hasq');
+  toast('已退出登录，当前为访客模式（仅可查看首页与规则公约）');
+  syncAll(true);
+}
+function renderLockedPage(targetTitle){
+  return `<div class="lock-page">
+    <div class="m-ico">${icon('lock',32)}</div>
+    <h2>暂未开放查看权限</h2>
+    <p class="lp-sub">${targetTitle ? '你想查看的「' + esc(targetTitle) + '」属于会员专属内容。' : '该页面属于会员专属内容。'}</p>
+    <div class="m-msg">${LOCK_MSG}</div>
+    <div class="wx-copy" style="max-width:420px;margin-left:auto;margin-right:auto"><span style="font-size:13px;color:var(--ink3)">联系开通</span><b>${WX_CONTACT}</b><button class="btn pri" style="padding:6px 12px;font-size:12.5px" onclick="copyWx()">复制微信号</button></div>
+    <div class="lp-btns">
+      <button class="m-btn pri" style="width:auto;min-width:190px" onclick="openLoginModal()">${icon('user',16)} 立即登录解锁</button>
+      <button class="m-btn ghost" style="width:auto" onclick="goHome()">返回成长首页</button>
+      <button class="m-btn ghost" style="width:auto" onclick="goModule('合规风控')">免费看规则公约</button>
+    </div>
+  </div>`;
+}
+
+
 /* ================= 顶栏导航（含下拉分组） ================= */
 const NAV_DEF = [
   {key:'home', label:'首页'},
-  {key:'nav-newbie', label:'新手入门', groups:['开店入驻','开店100问']},
+  {key:'nav-newbie', label:'新手入门', groups:['新手养号','开店入驻','开店100问']},
   {key:'nav-practice', label:'运营实战', groups:['商品运营','流量增长','经营提效']},
   {key:'nav-rule', label:'规则公约', groups:['合规风控']},
   {key:'nav-after', label:'交易售后', groups:['交易售后']},
@@ -1000,6 +1328,10 @@ function onNavClick(key, ev){
 }
 /* 聚合页：新手入门（开店入驻+100问）、运营实战（商品+流量+提效） */
 function goGroup(key){
+  if(!canViewGroup(key)){
+    const def = NAV_DEF.find(n=>n.key===key);
+    showLockModal(def ? def.label : '聚合内容'); return;
+  }
   S.module=null; S.section=null; S.item=null; S.view='group'; S.groupKey=key;
   syncAll();
 }
@@ -1013,7 +1345,7 @@ function renderSide(){
     const tot = secs.reduce((a,s)=>a+s.items.filter(it=>matchMod(it,S.q)).length,0);
     const on = S.module===m.name;
     h += `<div class="mod-h ${on?'on':''}" onclick="goModule('${esc(m.name)}')">
-      <span class="dot" style="background:${MODCOLOR[m.color]}"></span>${esc(m.name)}
+      <span class="dot" style="background:${MODCOLOR[m.color]}"></span>${esc(m.name)}${!canViewModule(m.name)?`<span class="side-lock">${icon('lock',11)}</span>`:''}
       <span class="n">${tot}</span></div>`;
     if(on){
       secs.forEach(s=>{
@@ -1219,7 +1551,7 @@ function renderInfoPanel(){
           <b>常用工具</b>
         </div>
         <div class="tool-grid">
-          <a class="tool-cell" href="${toolUrl}" download onclick="toast('正在下载店铺数据统计表')">
+          <a class="tool-cell" href="${toolUrl}" download onclick="return onToolDownload(event)">
             <span class="ti" style="color:var(--teal)">${icon('download',15)}</span><span><b>数据统计表</b><small>Excel 模板</small></span></a>
           <button class="tool-cell" onclick="openItem('faq-c1')" style="text-align:left">
             <span class="ti" style="color:var(--brand)">${icon('book',15)}</span><span><b>开店 100 问</b><small>高频避坑</small></span></button>
@@ -1345,7 +1677,7 @@ function renderGrowth(){
     return `<div class="pcard${freshCls(it)}" style="background:${p.bg};--pc:${p.c}" onclick="openItemAt('${it.id}', ${c.anchor?`'${c.anchor}'`:'null'})">
       <div class="pcard-top"><span class="ptag">${esc(c.tag)}</span><span class="part">${artHtml(c.artIcon||c.icon||'box', p.c)}</span></div>
       <div class="pt">${esc(c.title || it.title)}</div>
-      <div class="pm"><span>${metaTxt}</span>${badge(it)}</div>
+      <div class="pm"><span>${metaTxt}</span>${badge(it)}${!canViewItem(it)?`<span class="pm-lock" title="会员授权内容">${icon('lock',11)}</span>`:''}</div>
     </div>`;
   }).join('');
   return `<div id="growthSec">
@@ -1393,7 +1725,7 @@ function renderLearn(){
     return `<div class="pcard${freshCls(it)}" style="background:${p.bg};--pc:${p.c}" onclick="openItem('${it.id}')">
       <div class="pcard-top"><span class="ptag">${esc(tag)}</span><span class="part">${artHtml(aName, p.c)}</span></div>
       <div class="pt">${esc(it.title)}</div>
-      <div class="pm"><span>${mins} 分钟读完 · ${Number(it.meta.words||0).toLocaleString('en-US')} 字</span>${badge(it)}</div>
+      <div class="pm"><span>${mins} 分钟读完 · ${Number(it.meta.words||0).toLocaleString('en-US')} 字</span>${badge(it)}${!canViewItem(it)?`<span class="pm-lock" title="会员授权内容">${icon('lock',11)}</span>`:''}</div>
     </div>`;
   }).join('');
   return `<div style="margin-top:40px" id="learnSec">
@@ -1497,12 +1829,56 @@ function renderModulesMini(){
   </div>`;
 }
 
+/* 新手养号实操：首页独立模块展示区 */
+function renderYanghaoSec(){
+  const secs = DATA.sections.filter(s=>s.module==='新手养号');
+  const items = secs.flatMap(s=>s.items);
+  if(!items.length) return '';
+  const artNames = ['shield','user','search','tag','chart','home','layers','book'];
+  const totalWords = items.reduce((a,it)=>a+(it.meta.words||0),0);
+  const totalSecs = items.reduce((a,it)=>a+(it.toc?it.toc.length:0),0);
+  const chips = secs.map(s=>`<span onclick="goSection('新手养号','${esc(s.section)}')">${esc(s.section)} · ${s.items.length} 章</span>`).join('');
+  const cards = items.map((it, i)=>{
+    const p = PASTELS[i % PASTELS.length];
+    const mins = Math.max(1, Math.round((it.meta.words||0)/320));
+    const shortTitle = it.title.replace(/^新手养号第[一二三四五六七八九十]+章\s*/,'');
+    const secTag = i<2?'认知与准备':(i<5?'14 天 SOP':(i<7?'分场景实战':'红线与打卡'));
+    return `<div class="pcard" style="background:${p.bg};--pc:${p.c}" onclick="openItem('${it.id}')">
+      <div class="pcard-top"><span class="ptag">${secTag}</span><span class="part">${artHtml(artNames[i % artNames.length], p.c)}</span></div>
+      <div class="pt">${esc(shortTitle)}</div>
+      <div class="pm"><span>${mins} 分钟 · ${Number(it.meta.words||0).toLocaleString('en-US')} 字</span><span class="bdg-new" style="margin-left:0">NEW</span>${!canViewItem(it)?`<span class="pm-lock">${icon('lock',11)}</span>`:''}</div>
+    </div>`;
+  }).join('');
+  return `<div id="yanghaoSec">
+    <div class="sec-head" style="margin-top:0">
+      <h2>新手养号实操</h2>
+      <span class="sub">新手入门 · 独立模块 · 完整详细版</span>
+      <button class="more" onclick="goModule('新手养号')">进入模块主页 ›</button>
+    </div>
+    <div class="yh-banner">
+      <div class="yh-bl">
+        <span class="yh-kicker">${icon('sparkle',12)} NEW MODULE · 14 天冷启动完整方法</span>
+        <h3>新手养号的实操方法：<em>8 章系统跟练出首单</em></h3>
+        <p class="yh-desc">从养号底层逻辑、设备网络与资料四件套，到 14 天逐日任务表、首批上架话术、个人闲置与鱼小铺分场景打法，再到 10 大养号红线、20 问速查与打卡总表，照做就能上手。</p>
+        <div class="yh-chips">${chips}</div>
+      </div>
+      <div class="yh-br">
+        <button class="yh-btn dark" onclick="openItem('yh-01')">从第一章开始学 →</button>
+        <button class="yh-btn light" onclick="goModule('新手养号')">查看模块目录</button>
+        <div class="yh-stat" style="text-align:center">${items.length} 章 · 约 ${(totalWords/10000).toFixed(1)} 万字 · ${totalSecs} 个小节</div>
+      </div>
+    </div>
+    <div class="pcards">${cards}</div>
+  </div>`;
+}
+
 function renderHome(){
   return renderBannerWrap();
 }
 function renderBannerWrap(){
   return `<div class="hero-grid">${renderBanner()}${renderInfoPanel()}</div>
     <div id="growthWrap">${renderGrowth()}</div>
+    ${renderYanghaoSec()}
     ${renderLearn()}
     ${renderCats()}
     ${renderModulesMini()}`;
@@ -1527,6 +1903,7 @@ function kindTag(it){
 }
 function modArtName(name){
   if(!name) return 'box';
+  if(/养号|起号/.test(name)) return 'user';
   if(/100问/.test(name)) return 'book';
   if(/工具/.test(name)) return 'layers';
   if(/合规|风控|公约|规则|禁售|处罚/.test(name)) return 'shield';
@@ -1538,6 +1915,7 @@ function modArtName(name){
 }
 function secIconName(secName, kind){
   if(kind==='faq') return 'chat';
+  if(/养号|起号/.test(secName)) return 'user';
   if(/装修|人设/.test(secName)) return 'pen';
   if(/认知|概述|基础搭建/.test(secName)) return 'book';
   if(/鱼小铺|开通|账号/.test(secName)) return 'user';
@@ -1611,7 +1989,7 @@ function renderGroup(){
   const def = NAV_DEF.find(n=>n.key===S.groupKey) || NAV_DEF[1];
   const title = def.label;
   const descMap = {
-    'nav-newbie':'从账号注册、鱼小铺开通到人字号装修，再配合《开店100问》扫清高频盲区，帮新手稳稳迈出第一步。',
+    'nav-newbie':'先学 14 天新手养号完整实操，再走通账号注册、鱼小铺开通与账号装修，配合《开店100问》扫清高频盲区。',
     'nav-practice':'把商品做对、把流量做起来、把效率做高：涵盖选品标题、搜索推荐机制、付费投放、矩阵扩张与数据考核。'
   };
   let h = `<div class="ihero">
@@ -1721,7 +2099,9 @@ function renderSection(){
 /* ================= 搜索页 ================= */
 function renderSearch(){
   const q = S.q;
-  const all = ORDER.map(id=>ITEMS[id]).filter(it=>matchMod(it,q));
+  const allRaw = ORDER.map(id=>ITEMS[id]).filter(it=>matchMod(it,q));
+  const all = allRaw.filter(it=>canViewItem(it));
+  const hiddenN = allRaw.length - all.length;
   const filtered = all.filter(it=>!S.searchMod || it.module===S.searchMod);
   const modCounts = {};
   all.forEach(it=>{ modCounts[it.module]=(modCounts[it.module]||0)+1; });
@@ -1734,6 +2114,7 @@ function renderSearch(){
       <p>共找到 ${all.length} 条相关内容，点击卡片查看完整正文；可使用下方模块筛选缩小范围。</p>
     </div>
   </div>
+  ${!isAuthed() ? `<div class="search-gate-bar"><span>访客模式仅检索并展示「规则公约」内容${hiddenN?`，另有 ${hiddenN} 条会员专属内容已隐藏`:''}。</span><button class="btn pri" style="padding:5px 13px;font-size:12.5px" onclick="openLoginModal()">登录查看全部搜索结果</button></div>` : ''}
   <div class="filter-tabs warm" style="margin-top:4px;margin-bottom:16px">${chips}</div>`;
   if(!filtered.length){
     h += `<div class="card" style="padding:60px 20px;text-align:center;color:var(--muted);border-radius:18px">没有找到匹配「${esc(q)}」的内容，试试「保证金」「鱼小铺」「标题」等关键词。</div>`;
@@ -1774,7 +2155,7 @@ function renderItem(){
 
   const chips = [];
   if(it.kind==='chapter'){
-    chips.push(`<span class="chip blue">${icon('book',14)} 运营手册</span>`);
+    chips.push(`<span class="chip blue">${icon('book',14)} ${it.module==='新手养号'?'养号实操手册':'运营手册'}</span>`);
     if(meta.version) chips.push(`<span class="chip">版本 ${esc(meta.version)}</span>`);
   }else if(it.kind==='faq_chapter'){
     chips.push(`<span class="chip blue">${icon('book',14)} 开店 100 问</span>`);
@@ -1952,6 +2333,18 @@ function syncAll(push=true){
 }
 function renderMain(push=true){
   const main = $('#main');
+  let lockTitle = '';
+  if(S.view==='item' && S.item){ lockTitle = canViewItem(ITEMS[S.item]) ? '' : ((ITEMS[S.item] && ITEMS[S.item].title) || '该条目'); }
+  else if((S.view==='module'||S.view==='section') && S.module && !canViewModule(S.module)){ lockTitle = S.section || S.module; }
+  else if(S.view==='group' && !canViewGroup(S.groupKey)){ const d=NAV_DEF.find(n=>n.key===S.groupKey); lockTitle = d?d.label:'聚合页'; }
+  else if((S.view==='log'||S.view==='index') && !isAuthed()){ lockTitle = S.view==='log'?'更新日志':'全站目录'; }
+  if(lockTitle){
+    main.innerHTML = renderLockedPage(lockTitle);
+    if(push) syncHash();
+    window.scrollTo({top:0, behavior:'instant'});
+    closeDrawer();
+    return;
+  }
   if(S.view==='home') main.innerHTML = renderHome();
   else if(S.view==='group') main.innerHTML = renderGroup();
   else if(S.view==='log') main.innerHTML = renderLog();
@@ -1973,23 +2366,25 @@ function renderMain(push=true){
   closeDrawer();
 }
 
-function goModule(name){ S.module=name; S.section=null; S.item=null; S.view='module'; syncAll(); }
-function goSection(mod, sec){ S.module=mod; S.section=sec; S.item=null; S.view='section'; syncAll(); }
+function goModule(name){ if(!canViewModule(name)){ showLockModal(name + ' · 模块内容'); return; } S.module=name; S.section=null; S.item=null; S.view='module'; syncAll(); }
+function goSection(mod, sec){ if(!canViewModule(mod)){ showLockModal(sec || mod); return; } S.module=mod; S.section=sec; S.item=null; S.view='section'; syncAll(); }
 function openItem(id){
   const it = ITEMS[id]; if(!it) return;
+  if(!canViewItem(it)){ showLockModal(it.title); return; }
   S.item=id; S.module=it.module; S.section=it.section; S.view='item'; S.anchor=null;
   $('#q').value=''; S.q=''; $('#searchBox').classList.remove('hasq');
   syncAll();
 }
 function openItemAt(id, anchorId){
   const it = ITEMS[id]; if(!it) return;
+  if(!canViewItem(it)){ showLockModal(it.title); return; }
   S.item=id; S.module=it.module; S.section=it.section; S.view='item'; S.anchor=anchorId||null;
   $('#q').value=''; S.q=''; $('#searchBox').classList.remove('hasq');
   syncAll();
 }
 function goHome(){ S.module=null; S.section=null; S.item=null; S.q=''; $('#q').value=''; $('#searchBox').classList.remove('hasq'); S.view='home'; syncAll(); }
-function goIndex(){ S.item=null; S.q=''; $('#q').value=''; $('#searchBox').classList.remove('hasq'); S.view='index'; syncAll(); }
-function goLog(){ S.item=null; S.view='log'; syncAll(); }
+function goIndex(){ if(!isAuthed()){ showLockModal('全站目录'); return; } S.item=null; S.q=''; $('#q').value=''; $('#searchBox').classList.remove('hasq'); S.view='index'; syncAll(); }
+function goLog(){ if(!isAuthed()){ showLockModal('更新日志'); return; } S.item=null; S.view='log'; syncAll(); }
 
 function bindBody(){
   const body = $('#rdBody');
@@ -2097,7 +2492,7 @@ $('#qClr').addEventListener('click', ()=>{
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='/' && document.activeElement!==$('#q')){ e.preventDefault(); $('#q').focus(); }
-  if(e.key==='Escape'){ closeLb(); if(document.activeElement===$('#q')) $('#q').blur(); closeDrawer(); }
+  if(e.key==='Escape'){ closeLb(); closeLockModal(); closeLoginModal(); if(document.activeElement===$('#q')) $('#q').blur(); closeDrawer(); }
 });
 
 /* 移动端抽屉 */
@@ -2115,7 +2510,10 @@ $('#mask').addEventListener('click', ()=>toggleSide(false));
 window.addEventListener('resize', ()=>{ if(window.innerWidth>900 && $('#side').classList.contains('open')) toggleSide(false); });
 
 /* 初始化：支持 URL Hash 直达 */
+$('#lockMask').addEventListener('click', e=>{ if(e.target.id==='lockMask') closeLockModal(); });
+$('#loginMask').addEventListener('click', e=>{ if(e.target.id==='loginMask') closeLoginModal(); });
 buildNav();
+renderUserChip();
 routeFromHash();
 syncAll(false);
 </script>
