@@ -1,8 +1,8 @@
 {
  "brand": "授渔未来",
  "version": "V2026.12.25",
- "generated_at": 1798175490,
- "generated_at_text": "2026-12-25 13:11",
+ "generated_at": 1798176810,
+ "generated_at_text": "2026-12-25 13:33",
  "modules": [
   {
    "name": "开店入驻",
@@ -716,7 +716,7 @@
      ],
      "hash": "c4b97904c272",
      "is_new": false,
-     "is_updated": true,
+     "is_updated": false,
      "updated_at": 1798175490,
      "meta": {
       "publish_time": "",
@@ -3720,7 +3720,7 @@
      "toc": [],
      "hash": "3553f4c41f0a",
      "is_new": false,
-     "is_updated": true,
+     "is_updated": false,
      "updated_at": 1798175490,
      "meta": {
       "publish_time": "2026-11",
