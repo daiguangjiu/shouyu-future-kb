@@ -72,7 +72,7 @@ for ci, ch in enumerate(faq, 1):
             'words': len(text),
             'sections': len(ch['questions']),
             'subs': 0,
-            'version': '2026年12月校核版',
+            'version': '2026年12月整理版',
             'qcount': len(ch['questions']),
         },
     }

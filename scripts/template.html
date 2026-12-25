@@ -1889,10 +1889,10 @@ function renderBannerWrap(){
 
 /* ================= 内页视觉辅助组件（非首页专用） ================= */
 const AUDIT_META = {
-  corrected: {cls:'lv-corrected', label:'已按 2026-12 规则校核勘误', short:'已勘误校核'},
-  verified:  {cls:'lv-verified',  label:'官方规则核对一致', short:'已核对一致'},
-  archive:   {cls:'lv-archive',   label:'历史存档 · 附现行提示', short:'历史存档'},
-  info:      {cls:'lv-info',      label:'经验参考口径', short:'经验参考'}
+  corrected: {cls:'lv-corrected', label:'现行规则整理', short:'现行规则'},
+  verified:  {cls:'lv-verified',  label:'官方规则参考', short:'官方规则'},
+  archive:   {cls:'lv-archive',   label:'历史资料参考 · 附时效提示', short:'历史资料'},
+  info:      {cls:'lv-info',      label:'运营经验参考', short:'经验参考'}
 };
 function auditPill(it, short){
   const lv = (it && it.meta && it.meta.audit_level) || '';
@@ -2086,7 +2086,7 @@ function renderSection(){
       <p>${esc(SEC_DESC[s.section]||m.desc||'')}</p>
       <div class="chips"><span class="static">${its.length} 条内容</span>
         <span class="static">${(its.reduce((a,it)=>a+(it.meta.words||0),0)/1000).toFixed(1)}k 字</span>
-        ${its.some(it=>it.meta.audit_level)?`<span class="static">${its.filter(it=>it.meta.audit_level==='corrected').length} 篇已勘误校核</span>`:''}
+        ${its.filter(it=>it.meta.audit_level==='corrected').length?`<span class="static">${its.filter(it=>it.meta.audit_level==='corrected').length} 篇现行规则整理</span>`:''}
         <span class="static" style="cursor:pointer;color:var(--brand-d)" onclick="goModule('${esc(m.name)}')">← 返回 ${esc(m.name)}</span></div>
     </div>
     <div class="ihero-art">${artHtml(modArtName(s.section), '#FF5000')}</div>
@@ -2222,9 +2222,9 @@ function renderLog(){
     <div class="ihero-l">
       <span class="ihero-kicker">${icon('refresh',13)} CHANGELOG · 内容核查记录</span>
       <h2>更新日志 · 累计 <em style="font-style:normal;color:var(--brand-d)">${vs.length}</em> 次核查</h2>
-      <p>知识库每周自动核查闲鱼官方规则与运营手册。2026-12-25 完成全站准确性专项校核：勘误开店 100 问 65 处答案、重写修正 15 章手册关键规则、为 56 篇官方内容添加现行时效标注。站内最近 ${FRESH_DAYS} 天内变更的条目以红字标注。</p>
+      <p>知识库每周核查闲鱼官方规则、平台公告与运营资料，记录规则更新与内容补充。站内最近 ${FRESH_DAYS} 天内更新的条目以红字标注，方便学员跟踪平台规则变化。</p>
       <div class="chips">${latest?`<span class="static">最近核查 ${esc(latest.date)} ${esc(latest.time||'')}</span>`:''}
-        <span class="static">共 ${ORDER.length} 条内容</span><span class="static">校核基准 ${esc((ORDER.map(i=>ITEMS[i]).find(x=>x.meta&&x.meta.audited_at)||{meta:{}}).meta.audited_at||'2026-12-25')}</span></div>
+        <span class="static">共 ${ORDER.length} 条内容</span><span class="static">规则核对基准 ${esc((ORDER.map(i=>ITEMS[i]).find(x=>x.meta&&x.meta.audited_at)||{meta:{}}).meta.audited_at||'2026-12-25')}</span></div>
     </div>
     <div class="ihero-art">${artHtml('book','#FF5000')}</div></div>`;
   h += `<div class="logsum-grid">
