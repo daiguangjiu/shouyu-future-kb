@@ -91,12 +91,12 @@ tool_html = f'''
 
 <div class="toolbox">
   <div class="tool-dl">
-    <div class="tool-ico">📊</div>
+    <div class="tool-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
     <div class="tool-info">
       <div class="tool-name">{esc(dl_name)}</div>
       <div class="tool-meta">Excel 工作簿 · 4 个子表 · 含公式与图表 · 可直接填写</div>
     </div>
-    <a class="dlbtn" href="{dl_url}" download>下载表格 ↓</a>
+    <a class="dlbtn" href="{dl_url}" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M4.5 19.5h15"/></svg>下载表格</a>
   </div>
 </div>
 

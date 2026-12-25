@@ -1,16 +1,16 @@
 {
  "latest": {
   "date": "2026-12-25",
-  "time": "10:45",
-  "ts": 1798166728,
+  "time": "13:11",
+  "ts": 1798175490,
   "version": "V2026.12.25",
   "type": "update",
   "summary": {
    "added": 0,
-   "updated": 1,
+   "updated": 3,
    "total": 82
   },
-  "note": "新增 0 条，更新 1 条",
+  "note": "新增 0 条，更新 3 条",
   "changes": [
    {
     "id": "sec-23",
@@ -22,22 +22,44 @@
     "date": "2026-12-25 10:45",
     "ts": 1798166728,
     "words": 18948
+   },
+   {
+    "id": "sec-23",
+    "title": "第六章 类目运营实战指南",
+    "type": "updated",
+    "module": "商品运营",
+    "section": "类目选择与类目打法",
+    "kind": "chapter",
+    "date": "2026-12-25 13:11",
+    "ts": 1798175490,
+    "words": 18948
+   },
+   {
+    "id": "tool-link-stats",
+    "title": "闲鱼店铺链接数据统计表",
+    "type": "updated",
+    "module": "运营工具",
+    "section": "数据统计工具",
+    "kind": "tool",
+    "date": "2026-12-25 13:11",
+    "ts": 1798175490,
+    "words": 1048
    }
   ]
  },
  "versions": [
   {
    "date": "2026-12-25",
-   "time": "10:45",
-   "ts": 1798166728,
+   "time": "13:11",
+   "ts": 1798175490,
    "version": "V2026.12.25",
    "type": "update",
    "summary": {
     "added": 0,
-    "updated": 1,
+    "updated": 3,
     "total": 82
    },
-   "note": "新增 0 条，更新 1 条",
+   "note": "新增 0 条，更新 3 条",
    "changes": [
     {
      "id": "sec-23",
@@ -49,6 +71,28 @@
      "date": "2026-12-25 10:45",
      "ts": 1798166728,
      "words": 18948
+    },
+    {
+     "id": "sec-23",
+     "title": "第六章 类目运营实战指南",
+     "type": "updated",
+     "module": "商品运营",
+     "section": "类目选择与类目打法",
+     "kind": "chapter",
+     "date": "2026-12-25 13:11",
+     "ts": 1798175490,
+     "words": 18948
+    },
+    {
+     "id": "tool-link-stats",
+     "title": "闲鱼店铺链接数据统计表",
+     "type": "updated",
+     "module": "运营工具",
+     "section": "数据统计工具",
+     "kind": "tool",
+     "date": "2026-12-25 13:11",
+     "ts": 1798175490,
+     "words": 1048
     }
    ]
   },
