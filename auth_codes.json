@@ -1,7 +1,90 @@
 {
   "version": 1,
-  "updatedAt": 0,
+  "updatedAt": 1798191281545,
   "legacyEnabled": true,
-  "items": [],
-  "revoked": []
+  "items": [
+    {
+      "h": "6a67da243b83402522220f7074d7ad9a40b1ee0bdb7aaea59579d0b379c596be",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "57b5b85b016f92903a0eb6a44aed0d68c66b19a27d5433e909933be378cfef80",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "84c17ca4dc7f9935d40cbfb282831b71c436ea0f8b6ee2167423b5e6c2244444",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "f1d27d5176c5510bcb6eb4005dbadf2d1c8e7ee8ddf9bfac1dbc3eac572f739c",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "7e4cf07120cbc6a9012676b25e5428f87abff8db6932a6881e9563d30196d502",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "c31566880697937565aefa52d8ba3b440dfa7e06e92a0c61cc3ecff089ea251c",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "7e16e4f33d61cf763813a6e0a95ff880495f34b039125dd76602fe11a74f0296",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "a0ede0091a1a109da9a0d54199f0aee83187eaa16467deed0da899e7c79de608",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "1c653b2e79b091837f9a40761556becfd79bd1888aaf674cfea0dd93213b9262",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    },
+    {
+      "h": "55783f38976b3d76aa69bf26d280181dd2741e3338c4d448c23288dc1610eef5",
+      "n": "会员授权",
+      "m": 0,
+      "d": 30,
+      "u": null,
+      "a": true
+    }
+  ],
+  "revoked": [
+    "a2602008094dad64ffb8faef6aa9463d6ccbbc01d42bae2ec62d4cc092da0538"
+  ]
 }
