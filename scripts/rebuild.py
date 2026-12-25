@@ -6,8 +6,11 @@
 3) 与上一版快照比对 → 标记新增/更新条目，追加更新日志
 4) 重算关联推荐，输出 data3.json + changelog.json
 """
-import json, re, math, html as H, hashlib, time, datetime, os
+import json, re, math, html as H, hashlib, time, datetime, os, sys
 from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from content_corrections import apply_corrections, TITLE_OVERRIDES, AUDIT_DATE
 
 src = json.load(open('work/data2.json', encoding='utf-8'))
 items = {it['id']: it for s in src['sections'] for it in s['items']}
@@ -77,6 +80,15 @@ def to_text(x):
     x = re.sub(r'<[^>]+>', ' ', x)
     x = H.unescape(x).replace('﻿', '')
     return re.sub(r'\s+', ' ', x).strip()
+
+
+def extract_toc(html_s):
+    toc = []
+    for m in re.finditer(r'<h3\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h3>', html_s, re.S):
+        title = re.sub(r'\s+', ' ', to_text(m.group(2))).strip()
+        if title:
+            toc.append({'id': m.group(1), 'title': title})
+    return toc
 
 
 DISCLAIMER = ('<p class="note"><strong>内容说明：</strong>本节部分数据与口径来自公开报道、平台公告及卖家实操经验，'
@@ -160,7 +172,7 @@ title_total = {}
 for _mod, _sub, _col, _secs in M:
     for _sname, _ids in _secs:
         for _iid in _ids:
-            _t = items[_iid]['title']
+            _t = TITLE_OVERRIDES.get(_iid, items[_iid]['title'])
             title_total[_t] = title_total.get(_t, 0) + 1
 title_seen = {}
 
@@ -173,8 +185,11 @@ for mod, sub, col, secs in M:
             if it['kind'] == 'chapter':
                 html = DISCLAIMER + html
             elif it['kind'] == 'faq_chapter':
-                html = ('<p class="note"><strong>内容说明：</strong>本手册基于 2026 年 11 月闲鱼平台公开规则整理，'
-                        '平台规则会持续调整，具体以闲鱼官方「闲鱼黑板报」与《闲鱼公约》最新公告为准。</p>') + html
+                html = (f'<p class="note"><strong>内容说明：</strong>本手册已于 {AUDIT_DATE} 按闲鱼最新公开规则（含 2026-03 鱼小铺管理规范、'
+                        f'2026-04 卖方软件服务费规则、2026-11-17 无忧卖服务协议、2026-12-07 放心买规则等）完成 65 处答案勘误与全量复核。'
+                        '平台规则持续调整，具体以闲鱼官方「闲鱼黑板报」与「闲鱼公约」最新公告为准。</p>') + html
+            # 内容准确性勘误与防回退层（在 hash 之前执行，勘误本身计为一次更新）
+            html, audit_level = apply_corrections(html, it)
             text = to_text(html)
             # —— 变更比对 ——
             ch = content_hash(html)
@@ -191,11 +206,12 @@ for mod, sub, col, secs in M:
             else:
                 is_new, is_updated, upd_at = False, False, p.get('updated_at', 0)
                 change_type = None
-            title = it['title']
+            title = TITLE_OVERRIDES.get(it['id'], it['title'])
             if title_total.get(title, 0) > 1:
                 title_seen[title] = title_seen.get(title, 0) + 1
                 if title_seen[title] >= 2 and '公告版' not in title:
                     title = title + '（公告版）'
+            toc = extract_toc(html) if it['kind'] in ('chapter', 'faq_chapter') else (it.get('toc') or [])
             bucket.append({
                 'id': it['id'],
                 'kind': it['kind'],
@@ -206,20 +222,22 @@ for mod, sub, col, secs in M:
                 'title_raw': it['title'],
                 'html': html,
                 'text': text,
-                'toc': it.get('toc') or [],
+                'toc': toc,
                 'hash': ch,
                 'is_new': is_new,
                 'is_updated': is_updated,
                 'updated_at': upd_at,
                 'meta': {
                     'publish_time': it['meta'].get('publish_time', ''),
-                    'source': '小渔数科闲参谋',
+                    'source': it['meta'].get('source') or '小渔数科闲参谋',
                     'tables': html.count('<table'),
                     'imgs': len(re.findall(r'<img', html)),
                     'words': len(text),
                     'sections': it['meta'].get('sections', 0),
                     'subs': it['meta'].get('subs', 0),
                     'version': it['meta'].get('version', ''),
+                    'audited_at': AUDIT_DATE,
+                    'audit_level': audit_level,
                 },
             })
             kept.append(bucket[-1])
@@ -340,17 +358,7 @@ MOD_DESC = {
  '流量增长':'从搜索召回到推荐算法，从自然流量到超级擦亮投放，再到涨粉、值得买、无忧卖与矩阵放大。',
  '合规风控':'社区公约与发布规范原文、违规分级与扣分逻辑、十大禁区与违禁词，外加账号安全与风控排查。',
  '交易售后':'保证金额度、发货时效、退货退款与买家保障，到交易争议处理与恶意行为应对，把每一单做稳。',
- '经营提效':'核心数据看板与考核线、每日每周执行清单与投放 SOP，以及 29 项官方规则的速查手册。',
- '开店100问':'从开店入门到放大经营，100 个问题逐条给答案：账号与信用、发布、流量、定价、沟通、发货、售后、红线、费用、进阶。',
- '运营工具':'可直接下载使用的运营模板，填完数据自动出看板与诊断结论，省掉从零搭表格的时间。',
-}
-MOD_DESC = {
- '开店入驻':'第一次开店要走的完整链路：注册与实名认证、经营资质提交、鱼小铺开通与功能答疑，直到账号装修与人设定位。',
- '商品运营':'商品本身做对，后面的流量才接得住——类目选择、标题公式、图文表达、发布避雷与抽奖规范。',
- '流量增长':'从搜索召回到推荐算法，从自然流量到超级擦亮投放，再到涨粉、值得买、无忧卖与矩阵放大。',
- '合规风控':'社区公约与发布规范原文、违规分级与扣分逻辑、十大禁区与违禁词，外加账号安全与风控排查。',
- '交易售后':'保证金额度、发货时效、退货退款与买家保障，到交易争议处理与恶意行为应对，把每一单做稳。',
- '经营提效':'核心数据看板与考核线、每日每周执行清单与投放 SOP，以及 29 项官方规则的速查手册。',
+ '经营提效':'核心数据看板与考核指标、每日每周执行清单与投放 SOP，以及 27 项核心官方规则与 2026 年新规补充速查手册。',
  '开店100问':'从开店入门到放大经营，100 个问题逐条给答案：账号与信用、发布、流量、定价、沟通、发货、售后、红线、费用、进阶。',
  '运营工具':'可直接下载使用的运营模板，填完数据自动出看板与诊断结论，省掉从零搭表格的时间。',
 }
@@ -390,23 +398,29 @@ else:
         'date': STAMP[:10], 'time': STAMP[11:], 'ts': NOW, 'version': out['version'],
         'type': 'update',
         'summary': {'added': len(added), 'updated': len(updated), 'total': len(kept)},
-        'note': ('本周无内容变化' if not changes else
-                 f'新增 {len(added)} 条，更新 {len(updated)} 条'),
+        'note': (os.environ.get('KB_CHANGE_NOTE') or
+                 ('本周无内容变化' if not changes else f'新增 {len(added)} 条，更新 {len(updated)} 条')),
         'changes': changes,
     }
     # 同一天多次运行则合并到当天记录
     if history and history[0].get('date') == record['date'] and history[0].get('type') == 'update':
         h0 = history[0]
-        h0['changes'] = h0.get('changes', []) + changes
+        merged = {}
+        for c in h0.get('changes', []) + changes:
+            merged[c['id']] = c
+        h0['changes'] = list(merged.values())
+        n_add = sum(1 for c in h0['changes'] if c['type'] == 'new')
+        n_upd = sum(1 for c in h0['changes'] if c['type'] == 'updated')
         h0['summary'] = {
-            'added': h0['summary']['added'] + len(added),
-            'updated': h0['summary']['updated'] + len(updated),
+            'added': n_add,
+            'updated': n_upd,
             'total': len(kept),
         }
         h0['time'] = STAMP[11:]
         h0['ts'] = NOW
-        h0['note'] = (f"新增 {h0['summary']['added']} 条，更新 {h0['summary']['updated']} 条"
-                      if h0['changes'] else '本日累计无内容变化')
+        h0['note'] = (os.environ.get('KB_CHANGE_NOTE') or
+                      (f"新增 {n_add} 条，更新 {n_upd} 条"
+                       if h0['changes'] else '本日累计无内容变化'))
     else:
         history.insert(0, record)
 

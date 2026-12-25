@@ -65,14 +65,14 @@ for ci, ch in enumerate(faq, 1):
         'text': text,
         'toc': toc,
         'meta': {
-            'publish_time': '2026-11',
+            'publish_time': '2026-12-25',
             'source': '闲鱼开店100问手册',
             'tables': html.count('<table'),
             'imgs': 0,
             'words': len(text),
             'sections': len(ch['questions']),
             'subs': 0,
-            'version': '2026年11月版',
+            'version': '2026年12月校核版',
             'qcount': len(ch['questions']),
         },
     }
