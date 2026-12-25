@@ -82,7 +82,7 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
   .aa-stat:last-child:nth-child(odd){grid-column:span 2}
 }
 
-.u-wrap{display:flex;align-items:center;gap:8px;position:relative}
+.u-wrap{display:flex;align-items:center;gap:8px;position:relative;flex-shrink:0}
 .u-chip.u-chip-adm{background:#FFF4EA;border-color:#FFD2AE;color:#D94A00}
 .u-chip.u-chip-adm:hover{background:#FFE9D6;border-color:#FFAF7A;color:#C43E00}
 @media(max-width:600px){
@@ -96,3 +96,37 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
 .aa-chip-q:hover{border-color:var(--brand);color:var(--brand-d);background:#FFF5EC}
 .aa-chip-q.on{background:#FFF0E4;border-color:#FFB982;color:#D94A00;font-weight:700}
 .aa-hint-inline{margin-top:7px;font-size:12px;line-height:1.6;color:#C84300;background:#FFF8EE;border-radius:7px;padding:5px 9px}
+
+/* ================= 顶栏防挤压、防重叠适配 ================= */
+.top-inner{max-width:1640px}
+.nav{overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-item{flex-shrink:0}
+.top-right{flex-shrink:0}
+@media (max-width:1660px){
+  .top-inner{gap:18px;padding:0 22px}
+  .nav{gap:2px}
+  .nav-item{padding:0 10px;font-size:14px}
+  .search{width:156px}
+}
+@media (max-width:1500px){
+  .brand-txt .sep-v,.brand-txt .b2{display:none}
+}
+@media (max-width:1320px){
+  .search{width:136px}
+}
+@media (max-width:1260px){
+  .nav-item{padding:0 8px;font-size:13.5px}
+}
+@media (max-width:1120px){
+  .top-inner{gap:12px;padding:0 16px}
+  .nav{gap:0}
+  .nav-item{padding:0 9px;font-size:13.5px}
+  .search{width:128px}
+}
+@media (max-width:900px){
+  .search{width:140px}
+}
+@media (max-width:600px){
+  .search{width:112px}
+}
