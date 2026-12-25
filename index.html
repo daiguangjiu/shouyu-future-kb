@@ -902,12 +902,13 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
 .aa-chip-q.on{background:#FFF0E4;border-color:#FFB982;color:#D94A00;font-weight:700}
 .aa-hint-inline{margin-top:7px;font-size:12px;line-height:1.6;color:#C84300;background:#FFF8EE;border-radius:7px;padding:5px 9px}
 
-/* ================= 顶栏防挤压、防重叠适配 ================= */
+/* ================= 顶栏防挤压、防重叠与下拉适配 ================= */
 .top-inner{max-width:1640px}
-.nav{overflow-x:auto;scrollbar-width:none}
+.nav{overflow:visible;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav-item{flex-shrink:0}
 .top-right{flex-shrink:0}
+.u-chip .u-txt{max-width:104px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1660px){
   .top-inner{gap:18px;padding:0 22px}
   .nav{gap:2px}
@@ -921,13 +922,17 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
   .search{width:136px}
 }
 @media (max-width:1260px){
-  .nav-item{padding:0 8px;font-size:13.5px}
+  .nav-item{padding:0 7px;font-size:13.5px}
+  .search{width:116px}
 }
-@media (max-width:1120px){
+/* 较窄屏（≤1200px）：菜单内部横向滑动，关闭悬停下拉避免被滚动容器裁切，点击直达栏目页 */
+@media (max-width:1200px){
+  .nav{overflow-x:auto;overflow-y:hidden;gap:0}
+  .nav-item .drop{display:none}
+  .nav-item{padding:0 10px;font-size:13.5px}
+  .nav-item .caret{display:none}
   .top-inner{gap:12px;padding:0 16px}
-  .nav{gap:0}
-  .nav-item{padding:0 9px;font-size:13.5px}
-  .search{width:128px}
+  .search{width:124px}
 }
 @media (max-width:900px){
   .search{width:140px}
