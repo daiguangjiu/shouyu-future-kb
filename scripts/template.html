@@ -888,7 +888,7 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
   <div class="m-card" role="dialog" aria-modal="true">
     <button class="m-x" onclick="closeLoginModal()" aria-label="关闭">✕</button>
     <h3>登录解锁全站内容</h3>
-    <p style="font-size:13px;color:var(--ink3);margin-top:4px">登录后可阅读新手养号、开店入驻、商品运营、100 问等全部详情与工具。</p>
+    <p style="font-size:13px;color:var(--ink3);margin-top:4px">登录后可阅读开店入驻、新手养号、商品运营、100 问等全部详情与工具。</p>
     <div class="l-tabs">
       <button id="ltabPwd" class="on" onclick="switchLoginTab('pwd')">账号密码登录</button>
       <button id="ltabCode" onclick="switchLoginTab('code')">授权码开通</button>
@@ -1284,7 +1284,7 @@ function renderLockedPage(targetTitle){
 /* ================= 顶栏导航（含下拉分组） ================= */
 const NAV_DEF = [
   {key:'home', label:'首页'},
-  {key:'nav-newbie', label:'新手入门', groups:['新手养号','开店入驻','开店100问']},
+  {key:'nav-newbie', label:'新手入门', groups:['开店入驻','新手养号','开店100问']},
   {key:'nav-practice', label:'运营实战', groups:['商品运营','流量增长','经营提效']},
   {key:'nav-rule', label:'规则公约', groups:['合规风控']},
   {key:'nav-after', label:'交易售后', groups:['交易售后']},
@@ -1580,7 +1580,7 @@ const GROWTH = {
     label:'新手卖家入门',
     sub:'0 基础跟练 · 以「独立出第一单」为阶段目标',
     stages:[
-      {no:'01', name:'开店入驻', tip:'完成实名与账号基础搭建，开通鱼小铺解锁核心工具',
+      {no:'01', name:'开店入驻', tip:'先完成实名、账号搭建与店铺开通，打好基础后接着进入下方新手养号冷启动',
         module:'开店入驻',
         cards:[
           {id:'sec-2', tag:'新手第一课 · 平台认知', icon:'eye'},
@@ -1861,14 +1861,14 @@ function renderYanghaoSec(){
   return `<div id="yanghaoSec">
     <div class="sec-head" style="margin-top:0">
       <h2>新手养号实操</h2>
-      <span class="sub">新手入门 · 独立模块 · 完整详细版</span>
+      <span class="sub">完成开店入驻后 · 14 天冷启动实操</span>
       <button class="more" onclick="goModule('新手养号')">进入模块主页 ›</button>
     </div>
     <div class="yh-banner">
       <div class="yh-bl">
-        <span class="yh-kicker">${icon('sparkle',12)} NEW MODULE · 14 天冷启动完整方法</span>
+        <span class="yh-kicker">${icon('sparkle',12)} 开店后必学 · 14 天冷启动完整方法</span>
         <h3>新手养号的实操方法：<em>8 章系统跟练出首单</em></h3>
-        <p class="yh-desc">从养号底层逻辑、设备网络与资料四件套，到 14 天逐日任务表、首批上架话术、个人闲置与鱼小铺分场景打法，再到 10 大养号红线、20 问速查与打卡总表，照做就能上手。</p>
+        <p class="yh-desc">完成上方「开店入驻」的注册实名、店铺开通与基础装修后，接着从这里开始养号起号：从养号底层逻辑、设备网络与资料四件套，到 14 天逐日任务表、首批上架话术、个人闲置与鱼小铺分场景打法，再到 10 大养号红线、20 问速查与打卡总表，照做就能上手。</p>
         <div class="yh-chips">${chips}</div>
       </div>
       <div class="yh-br">
@@ -1998,7 +1998,7 @@ function renderGroup(){
   const def = NAV_DEF.find(n=>n.key===S.groupKey) || NAV_DEF[1];
   const title = def.label;
   const descMap = {
-    'nav-newbie':'先学 14 天新手养号完整实操，再走通账号注册、鱼小铺开通与账号装修，配合《开店100问》扫清高频盲区。',
+    'nav-newbie':'先走通账号注册实名、鱼小铺开通与账号装修把店开起来，再按 14 天冷启动 SOP 养号起号、系统跟练出首单，配合《开店100问》随时扫清高频盲区。',
     'nav-practice':'把商品做对、把流量做起来、把效率做高：涵盖选品标题、搜索推荐机制、付费投放、矩阵扩张与数据考核。'
   };
   let h = `<div class="ihero">
