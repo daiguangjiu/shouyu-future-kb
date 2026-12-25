@@ -175,9 +175,12 @@ async function doCodeLogin(){
   if(aaNormCode(raw).length < 4){ showLoginErr('授权码格式不正确，请核对后重试'); return; }
   const btn = $('#loginSubmitBtn');
   const oldTxt = btn.textContent;
-  btn.disabled = true; btn.textContent = '正在联网核验授权码…';
+  btn.disabled = true; btn.textContent = '正在核验授权码…';
   try{
-    await ensureRemoteAuthCodes(true);
+    await Promise.race([
+      ensureRemoteAuthCodes(true),
+      new Promise(r=>setTimeout(r, 3500))
+    ]);
   }finally{
     btn.disabled = false; btn.textContent = oldTxt;
   }
@@ -267,7 +270,7 @@ function ensureRemoteAuthCodes(force){
       const u = new URL('auth_codes.json', location.href);
       u.searchParams.set('t', String(Date.now()));
       const ctrl = new AbortController();
-      const timer = setTimeout(()=>ctrl.abort(), 6000);
+      const timer = setTimeout(()=>ctrl.abort(), 12000);
       const resp = await fetch(u.href, { cache:'no-store', signal:ctrl.signal });
       clearTimeout(timer);
       if(!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -292,6 +295,14 @@ function ensureRemoteAuthCodes(force){
           const c = JSON.parse(localStorage.getItem(AA_REMOTE_CACHE_KEY) || 'null');
           if(c && c.data && (Date.now() - c.at) < 7*86400000){ AA_REMOTE = aaNormPack(c.data); }
         }catch(_e){}
+      }
+      if(!AA_FETCH._retried){
+        AA_FETCH._retried = true;
+        setTimeout(()=>{
+          AA_FETCH._retried = false;
+          AA_FETCH.loading = false; AA_FETCH.at = 0;
+          ensureRemoteAuthCodes(true);
+        }, 5000);
       }
     }finally{
       AA_FETCH.loading = false;
