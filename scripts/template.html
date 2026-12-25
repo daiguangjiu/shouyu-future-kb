@@ -857,6 +857,7 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
     <a onclick="goModule('运营工具')">运营工具下载</a>
     <a onclick="goIndex()">全站目录</a>
     <a onclick="goLog()">更新日志</a>
+    <a onclick="goAdmin()">授权码后台</a>
   </div>
   <p>内容来源：闲鱼官方「授渔学堂」「闲鱼社区公约」公开内容、《闲鱼平台运营完全手册》及《闲鱼开店100问》，由小渔数科闲参谋整理，每周自动核查更新。</p>
   <p class="disc">本站内容仅供学习与经营参考，不构成任何收益承诺。平台规则以闲鱼官方最新公示为准（闲鱼 APP → 我的 → 设置 → 闲鱼公约）；经营性认定、费率与处罚标准如有调整，以官方口径为准。</p>
@@ -891,6 +892,7 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
     <div class="l-tabs">
       <button id="ltabPwd" class="on" onclick="switchLoginTab('pwd')">账号密码登录</button>
       <button id="ltabCode" onclick="switchLoginTab('code')">授权码开通</button>
+      <button id="ltabAdmin" onclick="switchLoginTab('admin')">管理后台</button>
     </div>
     <div id="lpanePwd">
       <div class="l-field"><label>登录账号</label><input id="inUser" type="text" placeholder="请输入账号" autocomplete="username"></div>
@@ -899,6 +901,10 @@ footer.ft .disc{max-width:840px;margin:10px auto 0!important;padding-top:12px;bo
     <div id="lpaneCode" style="display:none">
       <div class="l-field"><label>会员授权码</label><input id="inCode" type="text" placeholder="请输入会员授权码" onkeydown="if(event.key==='Enter')doCodeLogin()"></div>
       <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:-4px">向管理员获取授权码后，直接输入即可在本浏览器保持登录状态（默认有效期 30 天）。</p>
+    </div>
+    <div id="lpaneAdmin" style="display:none">
+      <p style="font-size:12.5px;color:var(--ink3);line-height:1.75;margin-bottom:12px">仅限站长本人进入授权码管理后台（生成、作废、导出台账）。普通客户请点上方「授权码开通」。</p>
+      <div class="l-field"><label>管理员密码</label><input id="inAdminPwd" type="password" placeholder="请输入管理员密码" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
     </div>
     <div class="l-err" id="loginErr"></div>
     <button class="m-btn pri" id="loginSubmitBtn" onclick="submitLogin()">登录并解锁</button>

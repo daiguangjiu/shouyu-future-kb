@@ -109,18 +109,46 @@ function isAdmin(){
 function renderUserChip(){
   const box = $('#userWrap'); if(!box) return;
   const ses = getSession();
+  const adminShortcut = isAdmin() ? '' : `<button class="u-chip u-chip-adm" onclick="goAdmin()" title="进入授权码管理后台（站长专用）">${icon('lock',14)}<span class="u-txt">管理后台</span></button>`;
   if(ses){
-    const adminBtn = isAdmin() ? `<button onclick="goAdmin()" style="color:#D94A00;font-weight:700;background:#FFF5EC">${icon('user',14)} 授权码管理后台</button>` : '';
-    box.innerHTML = `<button class="u-chip authed" onclick="toggleUserMenu(event)" title="当前已登录：${esc(ses.name||ses.u)}">${icon('user',15)}<span class="u-txt">${esc(ses.name||ses.u)}</span></button>
+    box.innerHTML = adminShortcut + `<button class="u-chip authed" onclick="toggleUserMenu(event)" title="当前已登录：${esc(ses.name||ses.u)}">${icon('user',15)}<span class="u-txt">${esc(ses.name||ses.u)}</span></button>
       <div class="u-menu" id="uMenu">
         <div class="u-menu-h"><b>${esc(ses.name||ses.u)}</b><span>✓ 已解锁全站内容${isAdmin() ? ' · 管理员' : ''}</span></div>
-        ${adminBtn}
+        <button onclick="goAdmin()" style="color:#D94A00;font-weight:700;background:#FFF5EC">${icon('lock',14)} 授权码管理后台</button>
         <button onclick="goModule('新手养号')">${icon('book',14)} 去学习新手养号模块</button>
         <button onclick="logoutAuth()">${icon('arrowR',14)} 退出登录（切换为访客）</button>
       </div>`;
   }else{
-    box.innerHTML = `<button class="u-chip guest" onclick="openLoginModal()" title="登录或开通会员权限">${icon('lock',14)}<span class="u-txt">访客 · 登录</span></button>`;
+    box.innerHTML = adminShortcut + `<button class="u-chip guest" onclick="openLoginModal()" title="登录或开通会员权限">${icon('lock',14)}<span class="u-txt">访客 · 登录</span></button>`;
   }
+}
+function switchLoginTab(t){
+  loginTab = (t === 'code' || t === 'admin') ? t : 'pwd';
+  $('#ltabPwd').classList.toggle('on', loginTab==='pwd');
+  $('#ltabCode').classList.toggle('on', loginTab==='code');
+  const la = $('#ltabAdmin'); if(la) la.classList.toggle('on', loginTab==='admin');
+  $('#lpanePwd').style.display = loginTab==='pwd' ? '' : 'none';
+  $('#lpaneCode').style.display = loginTab==='code' ? '' : 'none';
+  const pa = $('#lpaneAdmin'); if(pa) pa.style.display = loginTab==='admin' ? '' : 'none';
+  $('#loginErr').style.display = 'none';
+  $('#loginSubmitBtn').textContent = loginTab==='code' ? '验证授权码并开通' : (loginTab==='admin' ? '登录并进入授权码后台' : '登录并解锁');
+}
+function submitLogin(){
+  if(loginTab==='admin') doAdminLogin();
+  else if(loginTab==='code') doCodeLogin();
+  else doLogin();
+}
+function doAdminLogin(){
+  const p = ($('#inAdminPwd') && $('#inAdminPwd').value) || '';
+  if(!p){ showLoginErr('请输入管理员密码'); return; }
+  const adminUser = AUTH_USERS.find(x=> x.role === 'admin' || x.u === 'admin');
+  const h = sha256(p);
+  const ok = adminUser && ((adminUser.hash && adminUser.hash === h) || (adminUser.p && sha256(adminUser.p) === h));
+  if(!ok){ showLoginErr('管理员密码不正确，请核对后重试'); return; }
+  onLoginSuccess(adminUser.u || 'admin', adminUser.name || '站长管理员', 'account', { role:'admin' });
+  S.view = 'admin'; S.module = null; S.section = null; S.item = null; S.q = '';
+  $('#q').value = ''; $('#searchBox').classList.remove('hasq');
+  syncAll(true);
 }
 function onLoginSuccess(u, name, via, extra){
   saveSession(u, name, via, extra);
@@ -278,13 +306,13 @@ function goAdmin(){
   S.view = 'admin'; S.module = null; S.section = null; S.item = null; S.q = '';
   $('#q').value = ''; $('#searchBox').classList.remove('hasq');
   syncAll(true);
-  if(!isAdmin()) setTimeout(()=>openAdminLogin(), 120);
+  if(!isAdmin()) openAdminLogin();
 }
 function openAdminLogin(){
-  openLoginModal('pwd');
-  $('#inUser').value = 'admin';
-  $('#inUser').readOnly = false;
-  setTimeout(()=>{ const p = $('#inPwd'); if(p){ p.value=''; p.focus(); } }, 80);
+  const wasOpen = $('#loginMask').classList.contains('on');
+  openLoginModal('admin');
+  const p0 = $('#inAdminPwd'); if(p0 && !wasOpen) p0.value = '';
+  setTimeout(()=>{ const p = $('#inAdminPwd'); if(p) p.focus(); }, 100);
 }
 function logoutThenAdminLogin(){
   try{ localStorage.removeItem(AUTH_STORAGE_KEY); }catch(e){}

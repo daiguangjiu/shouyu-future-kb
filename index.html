@@ -887,6 +887,15 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
   .aa-stat:last-child:nth-child(odd){grid-column:span 2}
 }
 
+.u-wrap{display:flex;align-items:center;gap:8px;position:relative}
+.u-chip.u-chip-adm{background:#FFF4EA;border-color:#FFD2AE;color:#D94A00}
+.u-chip.u-chip-adm:hover{background:#FFE9D6;border-color:#FFAF7A;color:#C43E00}
+@media(max-width:600px){
+  .u-wrap{gap:6px}
+  .u-chip.u-chip-adm{width:34px;height:34px;padding:0;justify-content:center}
+  .u-chip.u-chip-adm .u-txt{display:none}
+}
+
 </style>
 </head>
 
@@ -940,6 +949,7 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
     <a onclick="goModule('运营工具')">运营工具下载</a>
     <a onclick="goIndex()">全站目录</a>
     <a onclick="goLog()">更新日志</a>
+    <a onclick="goAdmin()">授权码后台</a>
   </div>
   <p>内容来源：闲鱼官方「授渔学堂」「闲鱼社区公约」公开内容、《闲鱼平台运营完全手册》及《闲鱼开店100问》，由小渔数科闲参谋整理，每周自动核查更新。</p>
   <p class="disc">本站内容仅供学习与经营参考，不构成任何收益承诺。平台规则以闲鱼官方最新公示为准（闲鱼 APP → 我的 → 设置 → 闲鱼公约）；经营性认定、费率与处罚标准如有调整，以官方口径为准。</p>
@@ -974,6 +984,7 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
     <div class="l-tabs">
       <button id="ltabPwd" class="on" onclick="switchLoginTab('pwd')">账号密码登录</button>
       <button id="ltabCode" onclick="switchLoginTab('code')">授权码开通</button>
+      <button id="ltabAdmin" onclick="switchLoginTab('admin')">管理后台</button>
     </div>
     <div id="lpanePwd">
       <div class="l-field"><label>登录账号</label><input id="inUser" type="text" placeholder="请输入账号" autocomplete="username"></div>
@@ -982,6 +993,10 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
     <div id="lpaneCode" style="display:none">
       <div class="l-field"><label>会员授权码</label><input id="inCode" type="text" placeholder="请输入会员授权码" onkeydown="if(event.key==='Enter')doCodeLogin()"></div>
       <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:-4px">向管理员获取授权码后，直接输入即可在本浏览器保持登录状态（默认有效期 30 天）。</p>
+    </div>
+    <div id="lpaneAdmin" style="display:none">
+      <p style="font-size:12.5px;color:var(--ink3);line-height:1.75;margin-bottom:12px">仅限站长本人进入授权码管理后台（生成、作废、导出台账）。普通客户请点上方「授权码开通」。</p>
+      <div class="l-field"><label>管理员密码</label><input id="inAdminPwd" type="password" placeholder="请输入管理员密码" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
     </div>
     <div class="l-err" id="loginErr"></div>
     <button class="m-btn pri" id="loginSubmitBtn" onclick="submitLogin()">登录并解锁</button>
@@ -1467,18 +1482,46 @@ function isAdmin(){
 function renderUserChip(){
   const box = $('#userWrap'); if(!box) return;
   const ses = getSession();
+  const adminShortcut = isAdmin() ? '' : `<button class="u-chip u-chip-adm" onclick="goAdmin()" title="进入授权码管理后台（站长专用）">${icon('lock',14)}<span class="u-txt">管理后台</span></button>`;
   if(ses){
-    const adminBtn = isAdmin() ? `<button onclick="goAdmin()" style="color:#D94A00;font-weight:700;background:#FFF5EC">${icon('user',14)} 授权码管理后台</button>` : '';
-    box.innerHTML = `<button class="u-chip authed" onclick="toggleUserMenu(event)" title="当前已登录：${esc(ses.name||ses.u)}">${icon('user',15)}<span class="u-txt">${esc(ses.name||ses.u)}</span></button>
+    box.innerHTML = adminShortcut + `<button class="u-chip authed" onclick="toggleUserMenu(event)" title="当前已登录：${esc(ses.name||ses.u)}">${icon('user',15)}<span class="u-txt">${esc(ses.name||ses.u)}</span></button>
       <div class="u-menu" id="uMenu">
         <div class="u-menu-h"><b>${esc(ses.name||ses.u)}</b><span>✓ 已解锁全站内容${isAdmin() ? ' · 管理员' : ''}</span></div>
-        ${adminBtn}
+        <button onclick="goAdmin()" style="color:#D94A00;font-weight:700;background:#FFF5EC">${icon('lock',14)} 授权码管理后台</button>
         <button onclick="goModule('新手养号')">${icon('book',14)} 去学习新手养号模块</button>
         <button onclick="logoutAuth()">${icon('arrowR',14)} 退出登录（切换为访客）</button>
       </div>`;
   }else{
-    box.innerHTML = `<button class="u-chip guest" onclick="openLoginModal()" title="登录或开通会员权限">${icon('lock',14)}<span class="u-txt">访客 · 登录</span></button>`;
+    box.innerHTML = adminShortcut + `<button class="u-chip guest" onclick="openLoginModal()" title="登录或开通会员权限">${icon('lock',14)}<span class="u-txt">访客 · 登录</span></button>`;
   }
+}
+function switchLoginTab(t){
+  loginTab = (t === 'code' || t === 'admin') ? t : 'pwd';
+  $('#ltabPwd').classList.toggle('on', loginTab==='pwd');
+  $('#ltabCode').classList.toggle('on', loginTab==='code');
+  const la = $('#ltabAdmin'); if(la) la.classList.toggle('on', loginTab==='admin');
+  $('#lpanePwd').style.display = loginTab==='pwd' ? '' : 'none';
+  $('#lpaneCode').style.display = loginTab==='code' ? '' : 'none';
+  const pa = $('#lpaneAdmin'); if(pa) pa.style.display = loginTab==='admin' ? '' : 'none';
+  $('#loginErr').style.display = 'none';
+  $('#loginSubmitBtn').textContent = loginTab==='code' ? '验证授权码并开通' : (loginTab==='admin' ? '登录并进入授权码后台' : '登录并解锁');
+}
+function submitLogin(){
+  if(loginTab==='admin') doAdminLogin();
+  else if(loginTab==='code') doCodeLogin();
+  else doLogin();
+}
+function doAdminLogin(){
+  const p = ($('#inAdminPwd') && $('#inAdminPwd').value) || '';
+  if(!p){ showLoginErr('请输入管理员密码'); return; }
+  const adminUser = AUTH_USERS.find(x=> x.role === 'admin' || x.u === 'admin');
+  const h = sha256(p);
+  const ok = adminUser && ((adminUser.hash && adminUser.hash === h) || (adminUser.p && sha256(adminUser.p) === h));
+  if(!ok){ showLoginErr('管理员密码不正确，请核对后重试'); return; }
+  onLoginSuccess(adminUser.u || 'admin', adminUser.name || '站长管理员', 'account', { role:'admin' });
+  S.view = 'admin'; S.module = null; S.section = null; S.item = null; S.q = '';
+  $('#q').value = ''; $('#searchBox').classList.remove('hasq');
+  syncAll(true);
 }
 function onLoginSuccess(u, name, via, extra){
   saveSession(u, name, via, extra);
@@ -1636,13 +1679,13 @@ function goAdmin(){
   S.view = 'admin'; S.module = null; S.section = null; S.item = null; S.q = '';
   $('#q').value = ''; $('#searchBox').classList.remove('hasq');
   syncAll(true);
-  if(!isAdmin()) setTimeout(()=>openAdminLogin(), 120);
+  if(!isAdmin()) openAdminLogin();
 }
 function openAdminLogin(){
-  openLoginModal('pwd');
-  $('#inUser').value = 'admin';
-  $('#inUser').readOnly = false;
-  setTimeout(()=>{ const p = $('#inPwd'); if(p){ p.value=''; p.focus(); } }, 80);
+  const wasOpen = $('#loginMask').classList.contains('on');
+  openLoginModal('admin');
+  const p0 = $('#inAdminPwd'); if(p0 && !wasOpen) p0.value = '';
+  setTimeout(()=>{ const p = $('#inAdminPwd'); if(p) p.focus(); }, 100);
 }
 function logoutThenAdminLogin(){
   try{ localStorage.removeItem(AUTH_STORAGE_KEY); }catch(e){}

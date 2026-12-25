@@ -81,3 +81,12 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
   .aa-badge{font-size:11px;padding:2px 8px}
   .aa-stat:last-child:nth-child(odd){grid-column:span 2}
 }
+
+.u-wrap{display:flex;align-items:center;gap:8px;position:relative}
+.u-chip.u-chip-adm{background:#FFF4EA;border-color:#FFD2AE;color:#D94A00}
+.u-chip.u-chip-adm:hover{background:#FFE9D6;border-color:#FFAF7A;color:#C43E00}
+@media(max-width:600px){
+  .u-wrap{gap:6px}
+  .u-chip.u-chip-adm{width:34px;height:34px;padding:0;justify-content:center}
+  .u-chip.u-chip-adm .u-txt{display:none}
+}
