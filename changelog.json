@@ -1,9 +1,9 @@
 {
  "latest": {
-  "date": "2026-12-24",
-  "time": "11:15",
-  "ts": 1798082101,
-  "version": "V2026.12.24",
+  "date": "2026-12-25",
+  "time": "10:45",
+  "ts": 1798166728,
+  "version": "V2026.12.25",
   "type": "update",
   "summary": {
    "added": 0,
@@ -19,13 +19,39 @@
     "module": "商品运营",
     "section": "类目选择与类目打法",
     "kind": "chapter",
-    "date": "2026-12-24 11:15",
-    "ts": 1798082101,
-    "words": 3633
+    "date": "2026-12-25 10:45",
+    "ts": 1798166728,
+    "words": 18948
    }
   ]
  },
  "versions": [
+  {
+   "date": "2026-12-25",
+   "time": "10:45",
+   "ts": 1798166728,
+   "version": "V2026.12.25",
+   "type": "update",
+   "summary": {
+    "added": 0,
+    "updated": 1,
+    "total": 82
+   },
+   "note": "新增 0 条，更新 1 条",
+   "changes": [
+    {
+     "id": "sec-23",
+     "title": "第六章 类目运营实战指南",
+     "type": "updated",
+     "module": "商品运营",
+     "section": "类目选择与类目打法",
+     "kind": "chapter",
+     "date": "2026-12-25 10:45",
+     "ts": 1798166728,
+     "words": 18948
+    }
+   ]
+  },
   {
    "date": "2026-12-24",
    "time": "11:15",
