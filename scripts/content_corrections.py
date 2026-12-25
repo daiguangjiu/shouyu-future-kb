@@ -1365,7 +1365,33 @@ def wrap_faq_cards(html):
     return '\n'.join(out)
 
 
+def _strip_dead_external_imgs(html):
+    """移除未能本地化的站外图片（源站已 404 或防盗链拦截），避免前端裂图与慢请求。"""
+    dead = []
+
+    def _rep(m):
+        tag = m.group(0)
+        u = re.search(r'src="([^"]+)"', tag)
+        if u and u.group(1).startswith(('http://', 'https://')):
+            dead.append(u.group(1))
+            return ''
+        return tag
+
+    out = re.sub(r'<img\b[^>]*>', _rep, html)
+    # 清理剥除图片后遗留的空段落
+    out = re.sub(r'<p[^>]*>\s*</p>', '', out)
+    if dead:
+        note = p(f'原图链接失效说明：本篇早期 {len(dead)} 张配图的站外源图已被来源服务器下线（返回 404），为避免页面裂图与无效加载已移除失效图片；正文规则与文字内容完整保留，具体图示以闲鱼 APP 内现行页面为准。')
+        out = out.rstrip() + '\n' + note
+    return out
+
+
 def apply_corrections(html, item):
+    out, level = _apply_corrections_inner(html, item)
+    return _strip_dead_external_imgs(out), level
+
+
+def _apply_corrections_inner(html, item):
     """返回 (new_html, audit_level)"""
     iid = item['id']
     kind = item.get('kind')

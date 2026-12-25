@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """抓取 xygj.pro 小铺学堂(type=21) 与 闲鱼社区公约(type=22) 全量内容"""
-import json, time, urllib.request, os, sys
+import os, json, time, urllib.request, sys
 
 API_LIST = 'https://www.xygj.pro/api/seller/cms/article/list'
 API_DETAIL = 'https://www.xygj.pro/api/seller/cms/article/detail'
@@ -70,7 +70,8 @@ def main():
         total += len(articles)
 
     out['total_articles'] = total
-    with open('data.json', 'w', encoding='utf-8') as f:
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')
+    with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(f'\n完成：{total} 篇 -> data.json')
     for m in out['modules']:

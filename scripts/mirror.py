@@ -3,8 +3,10 @@
 """把正文中的远程图片镜像到本地 assets/img，并改写 src"""
 import json, re, os, urllib.request, hashlib, concurrent.futures as cf
 
-d = json.load(open('data.json', encoding='utf-8'))
-OUT = 'assets/img'
+BASE = os.path.dirname(os.path.abspath(__file__))
+DATA_JSON = os.path.join(BASE, 'data.json')
+d = json.load(open(DATA_JSON, encoding='utf-8'))
+OUT = os.path.join(BASE, 'assets', 'img')
 os.makedirs(OUT, exist_ok=True)
 
 urls = set()
@@ -67,6 +69,6 @@ for m in d['modules']:
         a['image_local'] = [s for s in re.findall(r'src="([^"]+)"', a['content']) if not s.startswith('http')]
         a['missing_images'] = [s for s in re.findall(r'src="(https?://[^"]+)"', a['content'])]
 
-with open('data.json', 'w', encoding='utf-8') as f:
+with open(DATA_JSON, 'w', encoding='utf-8') as f:
     json.dump(d, f, ensure_ascii=False, indent=1)
 print('data.json 已更新（src 本地化）')
