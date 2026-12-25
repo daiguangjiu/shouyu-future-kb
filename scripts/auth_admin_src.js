@@ -453,8 +453,10 @@ function renderAdminPage(){
       <div class="aa-desc">默认格式 <b>SY-XXXX-XXXX</b>（已去除 0/O、1/I 等易混淆字符），不区分大小写、客户省略短横线也能识别。备注只保存在你的后台台账与备份里，<b>不会写进公开码库文件</b>。</div>
       <div class="aa-form-grid">
         <div class="aa-field">
-          <label>生成数量（1–100 个）</label>
-          <input type="number" min="1" max="100" data-f="count" value="${esc(f.count)}" ${f.customCode?'disabled':''}>
+          <label>生成数量（1–100 个，可手动输入或点选）</label>
+          <input type="number" min="1" max="100" data-f="count" value="${esc(f.count)}" inputmode="numeric">
+          <div class="aa-quick">${[1,5,10,20,50].map(n=>`<button type="button" class="aa-chip-q ${String(n)===String(f.count)?'on':''}" data-act="setcount" data-count-set="${n}">${n} 个</button>`).join('')}</div>
+          <div class="aa-hint-inline" id="aaCountTip" style="display:${(f.customCode||'').trim()?'block':'none'}">提示：下方「自定义授权码」已填内容，点生成时会优先按自定义码生成 1 个；清空下方自定义码即恢复按上方数量批量生成。</div>
         </div>
         <div class="aa-field">
           <label>授权码前缀</label>
@@ -466,7 +468,8 @@ function renderAdminPage(){
         </div>
         <div class="aa-field">
           <label>可用次数（1 = 限用 1 次，0 = 不限次数）</label>
-          <input type="number" min="0" max="9999" data-f="maxUses" value="${esc(f.maxUses)}">
+          <input type="number" min="0" max="9999" data-f="maxUses" value="${esc(f.maxUses)}" inputmode="numeric">
+          <div class="aa-quick">${[['1','限 1 次'],['3','限 3 次'],['5','限 5 次'],['0','不限次数']].map(([v,l])=>`<button type="button" class="aa-chip-q ${String(v)===String(f.maxUses)?'on':''}" data-act="setmax" data-max-set="${v}">${l}</button>`).join('')}</div>
         </div>
         <div class="aa-field">
           <label>有效期方式</label>
@@ -555,6 +558,20 @@ function bindAdminPage(){
     if(!el || !root.contains(el) || el.disabled) return;
     const act = el.dataset.act;
     const h = el.dataset.h;
+    if(el.dataset.countSet){
+      const v = el.dataset.countSet;
+      AA_UI.form.count = v;
+      const ci = root.querySelector('[data-f="count"]'); if(ci){ ci.value = v; ci.disabled = false; }
+      root.querySelectorAll('[data-count-set]').forEach(b=>b.classList.toggle('on', b === el));
+      return;
+    }
+    if(el.dataset.maxSet){
+      const v = el.dataset.maxSet;
+      AA_UI.form.maxUses = v;
+      const mi = root.querySelector('[data-f="maxUses"]'); if(mi) mi.value = v;
+      root.querySelectorAll('[data-max-set]').forEach(b=>b.classList.toggle('on', b === el));
+      return;
+    }
     if(act === 'gen') aaDoGenerate();
     else if(act === 'copy' && h) aaDoCopyLocal(h);
     else if(act === 'copy-str') copy(el.dataset.code || '', '授权码已复制');
@@ -581,9 +598,16 @@ function bindAdminPage(){
     const t = e.target;
     if(t.dataset && t.dataset.f){
       AA_UI.form[t.dataset.f] = t.value;
+      if(t.dataset.f === 'count'){
+        const ci = root.querySelector('[data-f="count"]'); if(ci && ci.disabled) ci.disabled = false;
+        root.querySelectorAll('[data-count-set]').forEach(b=>b.classList.toggle('on', b.dataset.countSet === String(t.value).trim()));
+      }
+      if(t.dataset.f === 'maxUses'){
+        root.querySelectorAll('[data-max-set]').forEach(b=>b.classList.toggle('on', b.dataset.maxSet === String(t.value).trim()));
+      }
       if(t.dataset.f === 'customCode'){
-        const cIn = root.querySelector('[data-f="count"]');
-        if(cIn) cIn.disabled = !!t.value.trim();
+        const tip = $('#aaCountTip');
+        if(tip) tip.style.display = t.value.trim() ? 'block' : 'none';
       }
     }
     if(t.id === 'aaQ'){

@@ -90,3 +90,9 @@ table.aa-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:960px}
   .u-chip.u-chip-adm{width:34px;height:34px;padding:0;justify-content:center}
   .u-chip.u-chip-adm .u-txt{display:none}
 }
+
+.aa-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.aa-chip-q{padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#F8F9FB;font-size:12px;color:var(--ink2);cursor:pointer;transition:.14s}
+.aa-chip-q:hover{border-color:var(--brand);color:var(--brand-d);background:#FFF5EC}
+.aa-chip-q.on{background:#FFF0E4;border-color:#FFB982;color:#D94A00;font-weight:700}
+.aa-hint-inline{margin-top:7px;font-size:12px;line-height:1.6;color:#C84300;background:#FFF8EE;border-radius:7px;padding:5px 9px}
